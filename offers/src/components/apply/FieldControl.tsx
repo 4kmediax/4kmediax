@@ -4,7 +4,7 @@ import type { FieldErrors, UseFormRegister } from "react-hook-form";
 import type { Field, Values } from "@/lib/application/fields";
 
 const input =
-  "w-full min-h-14 rounded-2xl border-2 bg-ink-deep px-5 py-3.5 text-lg text-white placeholder:text-white/40 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40";
+  "w-full min-h-13 rounded-xl border bg-white/5 px-4 py-3 text-base transition-colors [&_option]:bg-ink-deep text-white placeholder:text-white/40 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40";
 
 type Props = { field: Field; register: UseFormRegister<Values>; errors: FieldErrors<Values> };
 
@@ -47,16 +47,16 @@ export function FieldControl({ field: f, register, errors }: Props) {
     const type = f.type === "radio" ? "radio" : "checkbox";
     return (
       <fieldset className="min-w-0 sm:col-span-2" aria-describedby={describedBy}>
-        <legend className="text-lg font-semibold">{labelText}</legend>
+        <legend className="font-medium">{labelText}</legend>
         {notes}
         <div className="mt-3 flex flex-wrap gap-2.5">
           {f.options!.map((o) => (
             <label
               key={o.value}
-              className={`choice relative flex min-h-13 items-center rounded-full border-2 ${border} bg-ink-deep px-6 py-3 text-lg font-semibold hover:border-white/70 has-checked:border-brand has-checked:bg-brand has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-white`}
+              className={`relative flex min-h-12 items-center rounded-xl border ${border} bg-white/5 px-5 py-2.5 font-medium transition-colors hover:border-white/60 has-checked:border-brand has-checked:bg-brand/12 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-white`}
             >
-              <input type={type} value={o.value} className="peer absolute inset-0 size-full cursor-pointer appearance-none rounded-full focus-visible:outline-none" aria-invalid={error ? true : undefined} {...register(f.name)} />
-              <svg aria-hidden viewBox="0 0 24 24" className="mr-2 hidden size-5 peer-checked:block" fill="none" stroke="currentColor" strokeWidth="4.5"><path d="m3 13 6 6L21 5" /></svg>
+              <input type={type} value={o.value} className="peer absolute inset-0 size-full cursor-pointer appearance-none rounded-xl focus-visible:outline-none" aria-invalid={error ? true : undefined} {...register(f.name)} />
+              <svg aria-hidden viewBox="0 0 24 24" className="mr-2 hidden size-4 text-brand peer-checked:block" fill="none" stroke="currentColor" strokeWidth="4.5"><path className="tick" pathLength="1" d="m3 13 6 6L21 5" /></svg>
               {o.label}
             </label>
           ))}
@@ -68,7 +68,7 @@ export function FieldControl({ field: f, register, errors }: Props) {
 
   return (
     <div className={f.half ? "" : "sm:col-span-2"}>
-      <label htmlFor={f.name} className="text-lg font-semibold">{labelText}</label>
+      <label htmlFor={f.name} className="font-medium">{labelText}</label>
       {notes}
       <div className="mt-2">
         {f.type === "textarea" ? (

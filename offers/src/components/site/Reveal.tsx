@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Animates [data-reveal] elements into place the first time they are scrolled to. */
+/** Animates [data-reveal] elements into place the first time they are scrolled to, and lights cards under the pointer. */
 export function Reveal() {
   const pathname = usePathname();
   useEffect(() => {
@@ -28,5 +28,18 @@ export function Reveal() {
       waiting.forEach((el) => el.removeAttribute("data-wait"));
     };
   }, [pathname]);
+
+  // The light on a card follows a mouse or trackpad.
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const card = e.pointerType === "mouse" && (e.target as Element).closest?.<HTMLElement>(".card");
+      if (!card) return;
+      const box = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - box.left}px`);
+      card.style.setProperty("--my", `${e.clientY - box.top}px`);
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => document.removeEventListener("pointermove", onMove);
+  }, []);
   return null;
 }

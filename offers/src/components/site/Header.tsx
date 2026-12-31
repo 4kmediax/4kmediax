@@ -34,19 +34,17 @@ export function Header() {
           <Logo priority />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden items-center rounded-full border border-line bg-white/5 p-1 lg:flex">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="rounded-lg px-3 py-3 text-sm font-medium text-soft hover:text-white">
+            <Link key={n.href} href={n.href} className="flex min-h-11 items-center gap-1 rounded-full px-4 text-sm font-medium text-soft transition-colors hover:bg-white/10 hover:text-white">
               {n.label}
             </Link>
           ))}
-          <a href={company.website} className="rounded-lg px-3 py-3 text-sm font-medium text-soft hover:text-white">
+          <a href={company.website} className="flex min-h-11 items-center gap-1 rounded-full px-4 text-sm font-medium text-soft transition-colors hover:bg-white/10 hover:text-white">
             4kmedia.in <span aria-hidden>↗</span>
           </a>
-          <Link href="/apply" data-track="header" className="btn btn-brand ml-3 min-h-11 px-6 py-2 text-sm">
-            Apply Now
-          </Link>
         </nav>
+        <Link href="/apply" data-track="header" className="btn btn-brand hidden min-h-11 px-6 py-2 text-sm lg:inline-flex">Apply Now</Link>
 
         <button
           ref={toggle}
@@ -73,7 +71,7 @@ export function Header() {
         <ul className="wrap py-4">
           {[...nav, { href: company.website, label: "Visit 4kmedia.in" }].map((n) => (
             <li key={n.href} className="border-b border-line">
-              <Link href={n.href} onClick={() => setOpen(false)} className="block py-4 text-2xl font-extrabold tracking-[-0.045em]">
+              <Link href={n.href} onClick={() => setOpen(false)} className="block py-4 text-2xl font-semibold tracking-tight">
                 {n.label}
               </Link>
             </li>

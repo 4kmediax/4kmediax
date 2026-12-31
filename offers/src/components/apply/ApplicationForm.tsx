@@ -173,35 +173,35 @@ export function ApplicationForm() {
   const title = current?.title ?? "Review and declaration";
 
   return (
-    <div className="grid lg:grid-cols-[minmax(20rem,5fr)_8fr]">
-      <div className="on-light overflow-hidden bg-brand px-5 py-8 text-ink sm:px-10 lg:sticky lg:top-18 lg:flex lg:h-[calc(100dvh-4.5rem)] lg:flex-col lg:justify-between lg:py-12">
-        <div>
-          <h1 className="font-semibold">Apply to the {campaign.name}</h1>
-          <div
-            role="progressbar" aria-label="Application progress" aria-valuemin={1} aria-valuemax={TOTAL} aria-valuenow={step + 1}
-            aria-valuetext={`Step ${step + 1} of ${TOTAL}: ${title}`}
-            className="mt-4 h-3 overflow-hidden rounded-full bg-ink/15"
-          >
-            <span className="block h-full origin-left rounded-full bg-ink transition-transform duration-500" style={{ transform: `scaleX(${(step + 1) / TOTAL})` }} />
-          </div>
-          <p className="mt-2 flex justify-between gap-4 text-sm font-semibold">
-            <span>Step {step + 1} of {TOTAL}</span>
-            <span className="truncate">{step < REVIEW ? `Next: ${steps[step + 1]?.title ?? "Review"}` : "Last step"}</span>
-          </p>
+    <div className="relative overflow-clip bg-ink-deep">
+    <div aria-hidden className="glow absolute -right-60 -top-80 size-[48rem]" />
+    <div className="relative mx-auto w-full max-w-3xl px-4 py-10 sm:px-5 sm:py-16">
+      <h1 className="text-center font-medium text-soft">Apply to the {campaign.name}</h1>
+      <div className="mb-6 mt-6">
+        <div className="mb-3 flex justify-between gap-4 text-sm">
+          <span className="font-medium">Step {step + 1} of {TOTAL}</span>
+          <span className="truncate text-soft">{step < REVIEW ? `Next: ${steps[step + 1]?.title ?? "Review"}` : "Last step"}</span>
         </div>
-        <p key={step} aria-hidden className="step-number hidden text-[min(24vw,46vh)] font-extrabold leading-[0.8] tracking-[-0.08em] lg:block">{step + 1}</p>
-        <div className="mt-7 lg:mt-0">
-          <h2 ref={heading} tabIndex={-1} className="text-[clamp(2.4rem,4.4vw,4rem)] font-extrabold leading-[0.95] tracking-[-0.05em] outline-none">{title}</h2>
-          <p className="mt-3 max-w-md text-lg font-medium">
-            {current?.intro ?? "Check your answers. You can change any section before you submit."}
-          </p>
+        <div
+          role="progressbar" aria-label="Application progress" aria-valuemin={1} aria-valuemax={TOTAL} aria-valuenow={step + 1}
+          aria-valuetext={`Step ${step + 1} of ${TOTAL}: ${title}`} className="flex gap-1.5"
+        >
+          {Array.from({ length: TOTAL }, (_, i) => (
+            <span key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-white/15">
+              <span className={`block h-full origin-left bg-brand transition-transform duration-700 ease-out ${i <= step ? "" : "scale-x-0"}`} />
+            </span>
+          ))}
         </div>
       </div>
 
-      <form noValidate className="min-w-0 overflow-x-clip px-5 py-10 sm:px-10 lg:px-16 lg:py-14" onSubmit={(e) => void handleSubmit(step === REVIEW ? submit : next)(e)}>
-        <div key={step} className="step-in max-w-3xl" style={{ "--from": forward ? "3rem" : "-3rem" } as CSSProperties}>
+      <form noValidate className="relative overflow-x-clip rounded-3xl border border-line bg-ink p-5 sm:p-10" onSubmit={(e) => void handleSubmit(step === REVIEW ? submit : next)(e)}>
+        <div key={step} className="step-in" style={{ "--from": forward ? "1.75rem" : "-1.75rem" } as CSSProperties}>
+          <h2 ref={heading} tabIndex={-1} className="text-3xl font-bold tracking-tight outline-none">{title}</h2>
+          <p className="mb-9 mt-2 text-lg text-soft">
+            {current?.intro ?? "Check your answers. You can change any section before you submit."}
+          </p>
           {current ? (
-            <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2">
+            <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2">
               {current.fields.filter((f) => isVisible(f, values)).map((f) => (
                 <FieldControl key={f.name} field={f} register={register} errors={errors} />
               ))}
@@ -224,7 +224,7 @@ export function ApplicationForm() {
           {notice && <p className="mt-8 rounded-xl border border-danger/60 bg-danger/10 p-4">{notice}</p>}
         </div>
 
-        <div className="mt-12 flex max-w-3xl flex-col-reverse gap-3 sm:flex-row sm:justify-between">
+        <div className="mt-10 flex flex-col-reverse gap-3 border-t border-line pt-8 sm:flex-row sm:justify-between">
           {step > 0 ? (
             <button type="button" disabled={busy} className="btn btn-ghost" onClick={() => go(step - 1)}>Back</button>
           ) : <span />}
@@ -238,6 +238,7 @@ export function ApplicationForm() {
           </div>
         </div>
       </form>
+    </div>
     </div>
   );
 }
@@ -263,9 +264,9 @@ function Review({ values, onEdit }: { values: Values; onEdit: (step: number) => 
       {steps.map((s, i) => {
         const rows = s.fields.map((f) => [f.label, displayValue(f, values)] as const).filter((r) => r[1] !== null);
         return (
-          <section key={s.id} aria-labelledby={`review-${s.id}`} className="rounded-3xl bg-surface p-6 sm:p-8">
+          <section key={s.id} aria-labelledby={`review-${s.id}`} className="rounded-2xl border border-line bg-white/[0.03] p-5 sm:p-6">
             <div className="flex items-center justify-between gap-4">
-              <h3 id={`review-${s.id}`} className="text-2xl font-bold tracking-tight">{s.title}</h3>
+              <h3 id={`review-${s.id}`} className="text-lg font-semibold">{s.title}</h3>
               <button type="button" className="link min-h-11 px-2" onClick={() => onEdit(i)}>
                 Edit<span className="sr-only"> {s.title}</span>
               </button>
@@ -336,29 +337,27 @@ function Stopped({ screen, values, onBack }: { screen: Screen; values: Values; o
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
   return (
-    <div className="on-light min-h-[calc(100dvh-4.5rem)] bg-brand text-ink">
-    <div className="wrap step-in py-14 sm:py-24">
-      <h1 ref={heading} tabIndex={-1} className="section-title max-w-4xl outline-none">
+    <div className="step-in mx-auto min-h-[60vh] w-full max-w-3xl px-5 py-16 sm:py-24">
+      <h1 ref={heading} tabIndex={-1} className="section-title outline-none">
         {screen === "closed" ? "Applications are closed right now" : "This program isn’t the right fit just yet"}
       </h1>
       {screen === "closed" ? (
-        <p className="mt-4 max-w-xl text-lg">Thank you for your interest. You can still talk to us about a website for your business.</p>
+        <p className="mt-4 max-w-xl text-lg text-soft">Thank you for your interest. You can still talk to us about a website for your business.</p>
       ) : (
         <>
-          <p className="mt-4 max-w-xl text-lg">
+          <p className="mt-4 max-w-xl text-lg text-soft">
             Thank you for checking. Based on your answers, we can&rsquo;t accept an application at the moment:
           </p>
-          <ul className="mt-6 list-disc space-y-2 pl-5 font-semibold">
+          <ul className="mt-6 list-disc space-y-2 pl-5 marker:text-brand">
             {failedEligibility(values).map((k) => <li key={k}>{REASONS[k]}</li>)}
           </ul>
-          <p className="mt-6 max-w-xl">If your situation changes, you are welcome to come back. We can also help through our paid services.</p>
+          <p className="mt-6 max-w-xl text-soft">If your situation changes, you are welcome to come back. We can also help through our paid services.</p>
         </>
       )}
       <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-        <a href={company.servicesUrl} className="btn btn-ink">Explore our services</a>
-        <button type="button" onClick={onBack} className="btn border-2 border-ink hover:bg-ink hover:text-white">Change my answers</button>
+        <a href={company.servicesUrl} className="btn btn-brand">Explore our services</a>
+        <button type="button" onClick={onBack} className="btn btn-ghost">Change my answers</button>
       </div>
-    </div>
     </div>
   );
 }
