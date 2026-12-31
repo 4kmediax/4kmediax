@@ -21,7 +21,7 @@ export default async function SubmittedPage() {
         <circle className="tick" pathLength="1" cx="36" cy="36" r="33" /><path className="tick" style={{ animationDelay: "700ms" }} pathLength="1" d="m21 37 11 11 20-23" />
       </svg>
       <h1 className="section-title">Application Submitted Successfully!</h1>
-      <div className="step-in mt-9 rounded-3xl border border-brand/50 bg-ink p-7 sm:p-9">
+      <div className="step-in mt-9 rounded-3xl border border-brand/50 bg-surface p-7 sm:p-9">
         <p className="text-soft">Your application reference number</p>
         <p className="mt-2 select-all whitespace-nowrap text-[clamp(1.5rem,7vw,2.9rem)] font-bold text-brand leading-none tracking-tight tabular-nums">{reference}</p>
       </div>

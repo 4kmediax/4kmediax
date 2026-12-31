@@ -43,7 +43,7 @@ The public pages work without a database. The form then explains that it cannot 
 ## Set up Supabase
 
 1. Create a project. A region in India (Mumbai) keeps applicant data close.
-2. Run `supabase/migrations/20270101000000_free_website_program.sql` in the SQL editor, or use `supabase db push`.
+2. Run the files in `supabase/migrations` in order in the SQL editor, or use `supabase db push`.
 3. Under Authentication, turn off new sign-ups.
 4. Add yourself under Authentication > Users, then grant access with your user's id:
 
@@ -71,6 +71,11 @@ The database enforces all of this. Browsers and the service key cannot read tabl
 5. Submit a test application, find it in `/admin`, then delete it.
 
 Rate limits rely on the `x-real-ip` header, which Vercel sets. On another host, make sure the proxy overwrites that header.
+
+## Who is refused
+
+- Anyone who answers "No" to an eligibility question, including having no business registration or proof. The server checks this again on submission.
+- A business that has applied before. The database refuses a second application that shares an email, mobile number, GSTIN or domain. Delete the first application in the admin area to let a business apply again.
 
 ## Optional services
 

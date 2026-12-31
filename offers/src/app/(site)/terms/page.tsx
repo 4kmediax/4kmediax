@@ -5,8 +5,8 @@ import { campaign, company, terms } from "@/config/campaign";
 import { excluded } from "@/config/content";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions",
-  description: "Terms and Conditions for the 4KMEDIA Free Website Program 2027.",
+  title: "Terms of Service",
+  description: "Terms of Service for the 4KMEDIA Free Website Program 2027.",
   alternates: { canonical: "/terms" },
 };
 
@@ -17,7 +17,8 @@ const Pending = ({ value, topic }: { value: string | null; topic: string }) => (
 export default function Terms() {
   return (
     <Document
-      title="Terms and Conditions"
+      title="Terms of Service"
+      art="terms"
       intro={`These terms apply to the ${campaign.name}, run by ${company.name}.`}
       sections={[
         { title: "The offer", body: (<>
@@ -26,6 +27,7 @@ export default function Terms() {
         </>) },
         { title: "Eligibility", body: <p>Applicants must represent a genuine, operating business, hold valid registration or acceptable business proof, and be its owner or an authorised decision-maker. Full criteria are in the <Link href="/guidelines">Program Guidelines</Link>.</p> },
         { title: "Applications and selection", body: (<>
+          <p>Each business can apply once. A second application with the same email, mobile number, GSTIN or domain is not accepted.</p>
           <p>Submitting an application does not guarantee selection. Every application is reviewed by a person. 4KMEDIA may ask shortlisted businesses for supporting proof and a short consultation.</p>
           <p>Inaccurate or misleading information may lead to an application being declined.</p>
         </>) },

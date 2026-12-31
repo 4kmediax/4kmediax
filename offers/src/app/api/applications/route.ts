@@ -52,6 +52,7 @@ export async function POST(req: Request) {
       p_crm_status: getCrm() ? "pending" : "not_configured",
     });
     if (error?.message.includes("applications_closed")) return fail("closed", 409);
+    if (error?.message.includes("already_applied")) return fail("already_applied", 409);
     if (error) throw new Error(error.message);
 
     const { id, reference, created } = data as { id: string; reference: string; created: boolean };

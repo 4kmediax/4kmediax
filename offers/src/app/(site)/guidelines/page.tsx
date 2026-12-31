@@ -29,6 +29,7 @@ export default function Guidelines() {
   return (
     <Document
       title="Program Guidelines"
+      art="team"
       intro={`The ${campaign.name} is a selective business growth initiative. This page sets out how it works.`}
       sections={[
         { title: "What is included", body: (
@@ -45,8 +46,9 @@ export default function Guidelines() {
           <p>Anything on this list needs separate approval from 4KMEDIA.</p>
         </>) },
         { title: "Who can apply", body: (<>
-          <ul>{eligibility.map((e) => <li key={e.title}>{e.title}. {e.text}</li>)}</ul>
+          <ul>{eligibility.map((e) => <li key={e.title}>{e.title} {e.text}</li>)}</ul>
           <p>Accepted structures: {structures.join(", ")}. Individuals without an operational business are not eligible.</p>
+          <p>Each business can apply once.</p>
         </>) },
         { title: "How businesses are selected", body: (<>
           <p>Up to {campaign.places} businesses are selected. A person reviews every application using these criteria, scored out of 100:</p>
@@ -67,7 +69,7 @@ export default function Guidelines() {
             <li>Take part in verification and a short consultation if you are shortlisted</li>
           </ul>
         ) },
-        { title: "Related documents", body: <p>Read the <Link href="/terms">Terms and Conditions</Link> and the <Link href="/privacy">Privacy Policy</Link>.</p> },
+        { title: "Related documents", body: <p>Read the <Link href="/terms">Terms of Service</Link> and the <Link href="/privacy">Privacy Policy</Link>.</p> },
       ]}
     />
   );

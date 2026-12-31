@@ -14,8 +14,8 @@ create function test.ok(c boolean, label text) returns void language plpgsql as 
 begin if c is not true then raise exception 'FAILED: %', label; end if; raise notice 'ok - %', label; end $$;
 create function test.act_as(u text) returns void language sql as
   $$ select set_config('request.jwt.claims', json_build_object('sub', u)::text, false) $$;
-create function test.submit(k uuid, em text) returns jsonb language sql as $$
-  select public.submit_application(k, jsonb_build_object('full_name','A','email',em,'mobile','9876543210',
+create function test.submit(k uuid, em text, mob text default null) returns jsonb language sql as $$
+  select public.submit_application(k, jsonb_build_object('full_name','A','email',em,'mobile',coalesce(mob, substr(translate(md5(em),'abcdef','123456'),1,10)),
     'business_name','B','business_type','llp','industry','X','city','C','state','S','project_type','new'),
     '{}','{}','{}','{"accuracy":true,"marketing":false}','v1','iphash','not_configured') $$;
 grant usage on schema test to anon, authenticated, service_role;
@@ -41,9 +41,14 @@ select test.expect_error($$select public.admin_set_status(gen_random_uuid(), 'se
 select test.ok(test.submit('11111111-1111-1111-1111-111111111111', 'One@X.in')->>'reference' ~ '^4KM-27-[0-9A-HJKMNP-TV-Z]{7}$', 'reference format');
 select test.ok((test.submit('11111111-1111-1111-1111-111111111111', 'One@X.in')->>'created') = 'false', 'resubmitting the same key creates nothing');
 select count(test.submit(gen_random_uuid(), 'n' || g || '@x.in')) from generate_series(1, 7) g \g /dev/null
+select test.expect_error($$select test.submit(gen_random_uuid(), 'ONE@x.in', '9000000000')$$, 'already_applied');
+select test.submit(gen_random_uuid(), 'n8@x.in', '9000000008') \g /dev/null
+select test.expect_error($$select test.submit(gen_random_uuid(), 'other@x.in', '9000000008')$$, 'already_applied');
+select test.ok(public.has_applied('N8@x.in', '9000000008'), 'a returning applicant is recognised');
+select test.ok(not public.has_applied('n8@x.in', '9000000001'), 'one matching detail reveals nothing');
 select test.ok(public.hit_rate_limit('k', 2, 3600) and public.hit_rate_limit('k', 2, 3600) and not public.hit_rate_limit('k', 2, 3600), 'rate limit trips on the third hit');
 reset role;
-select test.ok(count(*) = 8, 'eight applications stored') from public.applications;
+select test.ok(count(*) = 9, 'nine applications stored') from public.applications;
 select test.ok(count(*) = 2, 'consents recorded') from public.consent_records c join public.applications a on a.id = c.application_id where a.email = 'one@x.in';
 
 -- signed in but not an administrator
@@ -54,7 +59,7 @@ select test.expect_error('select public.admin_dashboard()', 'not_authorized');
 
 -- viewer reads, cannot write
 select test.act_as('00000000-0000-0000-0000-00000000000c');
-select test.ok(count(*) = 8, 'viewer reads applications') from public.applications;
+select test.ok(count(*) = 9, 'viewer reads applications') from public.applications;
 select test.expect_error($$update public.applications set status = 'selected'$$, 'permission denied');
 select test.expect_error($$update public.admin_users set role = 'admin'$$, 'permission denied');
 select test.expect_error($$delete from public.audit_log$$, 'permission denied');
@@ -86,7 +91,11 @@ select public.admin_update_settings(6, true, (select score_weights from public.c
 select public.admin_set_status((select id from public.applications where email = 'one@x.in'), 'selected') \g /dev/null
 select test.ok((public.admin_dashboard()->>'selected')::int = 6, 'admin can raise the limit');
 select test.expect_error($$select public.admin_set_eligibility((select id from public.applications where email = 'one@x.in'), 'ineligible', 'x')$$, 'change_status_first');
-select test.ok(count(*) = 7, 'duplicates matched on mobile') from public.admin_duplicates(array[(select id from public.applications where email = 'one@x.in')]);
+reset role;
+update public.applications set mobile = '9000000008' where email = 'one@x.in';
+set role authenticated;
+select test.act_as('00000000-0000-0000-0000-00000000000a');
+select test.ok(count(*) = 1, 'duplicates matched on mobile') from public.admin_duplicates(array[(select id from public.applications where email = 'one@x.in')]);
 select public.admin_delete_application((select id from public.applications where email = 'n7@x.in'), 'Privacy request') \g /dev/null
 select test.ok(count(*) = 1, 'deletion stays in the audit log') from public.audit_log where action = 'application_deleted' and reference is not null;
 select test.ok(count(*) = 1, 'settings change audited') from public.audit_log where action = 'settings_changed';

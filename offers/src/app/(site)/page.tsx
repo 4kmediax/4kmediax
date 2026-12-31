@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { BuildVisual } from "@/components/site/BuildVisual";
-import { Mark } from "@/components/site/Mark";
-import { Steps } from "@/components/site/Steps";
+import { Icon, type IconName } from "@/components/site/Icon";
+import { Illustration } from "@/components/site/Illustration";
 import { Words } from "@/components/site/Words";
 import { campaign, company, extras, projects, siteUrl, terms } from "@/config/campaign";
-import { eligibility, excluded, faqs, seo, structures } from "@/config/content";
+import { eligibility, excluded, faqs, seo, steps, structures } from "@/config/content";
 
 export const metadata: Metadata = {
   title: { absolute: seo.title },
@@ -55,10 +54,11 @@ export default function Home() {
         <Eligibility />
         <HowItWorks />
         {projects.length > 0 && <Portfolio />}
+        <Terms />
         <Faqs />
         <FinalCta />
-        <div className="sticky bottom-0 z-30 border-t border-line bg-ink-deep p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
-          <Link href="/apply" data-track="mobile_sticky" className="btn btn-brand w-full">Apply Now</Link>
+        <div className="pointer-events-none sticky bottom-0 z-30 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+          <Link href="/apply" data-track="mobile_sticky" className="btn btn-brand pointer-events-auto w-full shadow-[0_6px_24px_rgb(0_0_0/0.5)]">Apply Now</Link>
         </div>
       </div>
     </>
@@ -67,25 +67,35 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="hero relative overflow-clip bg-ink-deep">
-      <div aria-hidden className="glow drift absolute -left-60 -top-72 size-[52rem]" />
-      <div className="wrap relative pt-10 text-center sm:pt-12">
-        <p className="hero-in inline-block rounded-full border border-line bg-white/5 px-5 py-2 text-sm font-medium" style={order(0)}>{campaign.eyebrow}</p>
-        <h1 className="mt-6 text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1.08] tracking-[-0.04em]">
-          <span className="block"><Words text="Your Business." /></span>{" "}
-          <span className="block"><Words text="Your Website." start={2} /></span>{" "}
-          <span className="block text-brand"><Words text="Zero Development Cost." start={4} /></span>
-        </h1>
-        <p className="hero-in mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-soft" style={order(4)}>
-          We&rsquo;re selecting five eligible businesses to receive a professionally developed website with one year of
-          complimentary hosting.
-        </p>
-        <div className="hero-in mt-8 flex flex-col justify-center gap-3 sm:flex-row" style={order(5)}>
-          <Link href="/apply" data-track="hero" className="btn btn-brand">Check Eligibility &amp; Apply</Link>
-          <a href="#program" className="btn btn-ghost">Explore the Program</a>
+    <section className="hero overflow-clip">
+      <div className="wrap grid items-center gap-14 py-12 text-center sm:py-16 lg:grid-cols-[51fr_49fr] lg:gap-0 lg:py-24 lg:text-left">
+        <div className="relative z-10">
+          <p className="hero-in flex items-center justify-center gap-3 font-display text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-brand sm:text-xs lg:justify-start" style={order(0)}>
+            <span aria-hidden className="size-2 shrink-0 rounded-full bg-brand shadow-[0_0_0_5px_rgb(225_213_55/0.12)]" />{campaign.eyebrow}
+          </p>
+          <h1 className="mt-6 text-[min(11.6vw,5rem)] font-bold leading-[0.98] tracking-[-0.06em] lg:text-[min(6.3vw,5.6rem)]">
+            <span className="block"><Words text="Your Business." /></span>{" "}
+            <span className="block"><Words text="Your Website." start={2} /></span>{" "}
+            <span className="mt-1.5 block text-[0.79em] leading-[1.09]"><Words accent="Zero Development Cost." start={4} /></span>
+          </h1>
+          <p className="hero-in mx-auto mt-7 max-w-lg text-lg leading-relaxed text-soft lg:mx-0" style={order(3)}>
+            We&rsquo;re selecting <strong className="font-semibold text-white">five eligible businesses</strong> to receive a
+            professionally developed website with one year of complimentary hosting.
+          </p>
+          <div className="hero-in mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start" style={order(4)}>
+            <Link href="/apply" data-track="hero" className="btn btn-brand">Check Eligibility &amp; Apply</Link>
+            <a href="#program" className="btn btn-ghost">Explore the Program</a>
+          </div>
         </div>
-        <div className="hero-in stage mx-auto mt-10 max-w-4xl pb-16 text-left sm:pb-24" style={order(6)}>
-          <div className="stand"><BuildVisual /></div>
+        <div aria-hidden className="hero-in relative isolate mx-auto w-full max-w-xl lg:max-w-none" style={order(5)}>
+          <div className="gridlines absolute -inset-x-[20%] -inset-y-1/4 -z-10" />
+          <svg viewBox="0 0 600 460" fill="none" className="absolute -left-[2%] -top-[12%] w-[105%] text-brand">
+            <path className="orbit" stroke="currentColor" strokeOpacity=".45" strokeDasharray="4 7" d="M18 170Q48 -27 383 55T570 358Q439 463 102 377" />
+            <g fill="currentColor">
+              {["M430 8Q432 33 452 34Q432 37 430 59Q426 37 407 34Q426 32 430 8", "M72 64Q74 78 88 80Q74 81 72 96Q70 81 56 80Q70 78 72 64", "M521 377Q523 398 542 400Q523 403 521 422Q518 403 500 400Q518 398 521 377"].map((d, i) => <path key={d} className="spark" style={order(i)} d={d} />)}
+            </g>
+          </svg>
+          <Illustration name="studio" eager className="relative lg:-ml-[5%] lg:w-[113%] lg:max-w-none" />
         </div>
       </div>
     </section>
@@ -93,18 +103,19 @@ function Hero() {
 }
 
 function Highlights() {
-  const items = [
-    [String(campaign.places), "Selected Businesses"],
-    ["₹0", "Development Cost"],
-    [`${campaign.hostingYears} Year`, "Free Hosting"],
+  const items: [IconName, string, string][] = [
+    ["business", String(campaign.places), "Selected Businesses"],
+    ["rupee", "₹0", "Development Cost"],
+    ["server", `${campaign.hostingYears} Year`, "Free Hosting"],
   ];
   return (
-    <section aria-label="Campaign highlights" className="border-y border-line bg-ink">
-      <dl className="wrap grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        {items.map(([value, label], i) => (
-          <div key={label} data-reveal="up" style={order(i)} className="flex items-baseline justify-between gap-4 py-6 sm:flex-col sm:items-center sm:gap-1 sm:py-12">
-            <dt className="order-2 text-soft">{label}</dt>
-            <dd className="text-4xl font-bold tracking-tight sm:text-5xl">{value}</dd>
+    <section aria-label="Campaign highlights" className="wrap">
+      <dl className="grid grid-cols-3 divide-x divide-line border-y border-line py-6 sm:py-9">
+        {items.map(([icon, value, label], i) => (
+          <div key={label} data-reveal="up" style={order(i)} className="grid justify-items-center gap-x-5 px-1.5 text-center sm:grid-cols-[auto_auto] sm:justify-center sm:text-left">
+            <Icon name={icon} className="size-7 text-brand sm:row-span-2 sm:size-9 sm:self-center" />
+            <dt className="order-3 text-xs text-soft sm:order-none sm:col-start-2 sm:row-start-2 sm:justify-self-start sm:text-[0.95rem]">{label}</dt>
+            <dd className="mt-1.5 font-display text-2xl font-bold tracking-[-0.05em] sm:col-start-2 sm:row-start-1 sm:mt-0 sm:justify-self-start sm:text-[2.6rem] sm:leading-tight">{value}</dd>
           </div>
         ))}
       </dl>
@@ -113,89 +124,36 @@ function Highlights() {
 }
 
 function WhatYouGet() {
+  const items: [IconName, string, string][] = [
+    ["layout", "Professional static website", "Give customers a clear view of what you offer and how to reach you."],
+    ["refresh", "New build or redesign", "Start from scratch or refresh your existing website."],
+    ["phone", "Responsive design", "Layouts that adapt to phones, tablets and desktops."],
+    ["server", "One year of hosting", "Your first year of website hosting is covered."],
+    ["edit", "Minor content updates", `Keep details like opening hours and contact information current.${terms.minorUpdatesLimit ? ` ${terms.minorUpdatesLimit}.` : ""}`],
+    ["wrench", "Technical bug fixes", "Get help resolving technical issues with your site."],
+  ];
   const approved = [
     ...extras.filter((e) => e.approved).map((e) => e.label),
     ...(terms.maximumPages ? [`Up to ${terms.maximumPages} pages`] : []),
   ];
-  const tile = "tile card flex min-h-64 flex-col justify-between gap-8 overflow-hidden rounded-3xl p-7";
-  const title = "text-xl font-semibold tracking-tight";
+  const wide = (i: number) => i === 0 || i === items.length - 1;
   return (
-    <section id="program" className="bg-ink py-20 sm:py-28">
-      <div className="wrap">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 data-reveal="words" className="section-title"><Words text="A real business website," accent="built by our team." /></h2>
-          <p data-reveal="up" className="mt-5 text-lg text-soft">
-            This is a selective growth initiative, not a random giveaway. Five businesses get the same professional
-            static website work we do for clients.
-          </p>
-        </div>
-
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          <li data-reveal="up" className="tile card relative flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-3xl p-7 sm:col-span-2 sm:p-9 lg:col-span-3 lg:row-span-2">
-            <Mark outline className="absolute right-6 top-7 h-[52%] text-brand" />
-            <h3 className="relative max-w-sm text-3xl font-bold leading-tight tracking-tight">Professional static website development</h3>
-            <p className="relative mt-3 max-w-md text-lg text-soft">Designed and developed by 4KMEDIA around your business, at zero development cost.</p>
+    <section id="program" className="wrap py-20 sm:py-28">
+      <p className="kicker">About the program</p>
+      <h2 data-reveal="words" className="section-title mt-4"><Words text="What you" accent="get." /></h2>
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-10">
+        {items.map(([icon, title, text], i) => (
+          <li
+            key={title} data-reveal="up" className={`tile card rounded-3xl p-7 sm:p-8 ${wide(i) ? "lg:col-span-4" : "lg:col-span-3"}`}
+            style={{ ...order(i % 3), ...(wide(i) && { "--tint": "radial-gradient(ellipse at top right, rgb(225 213 55 / 0.09), transparent 70%)" }) } as CSSProperties}
+          >
+            <Icon name={icon} className="size-8 text-brand" />
+            <h3 className="mt-9 text-[1.4rem] font-bold leading-tight tracking-[-0.035em]">{title}</h3>
+            <p className="mt-3 leading-relaxed text-soft">{text}</p>
           </li>
-          <li data-reveal="up" style={order(1)} className={`${tile} sm:col-span-2 lg:col-span-3`}>
-            <div aria-hidden className="relative h-20">
-              <span className="absolute inset-0 grid grid-cols-[1fr_2fr] gap-2 rounded-xl border border-dashed border-white/35 p-2.5">
-                <i className="rounded-md border border-dashed border-white/30" /><i className="rounded-md border border-dashed border-white/30" />
-              </span>
-              <span className="fresh absolute inset-0 grid grid-cols-[1fr_2fr] gap-2 rounded-xl bg-white p-2.5">
-                <i className="rounded-md bg-ink" /><i className="rounded-md bg-brand" />
-              </span>
-            </div>
-            <div>
-              <h3 className={title}>New website or existing website redesign</h3>
-              <p className="mt-2 text-soft">Start from nothing, or replace the site you have outgrown.</p>
-            </div>
-          </li>
-          <li data-reveal="up" style={order(2)} className={`${tile} sm:col-span-2 lg:col-span-3`}>
-            <span aria-hidden className="device flex flex-col gap-2 rounded-xl border-2 border-white/60 p-2">
-              <i className="flex-1 rounded bg-brand" /><i className="h-1.5 rounded bg-white/60" /><i className="h-1.5 w-2/3 rounded bg-white/30" />
-            </span>
-            <div>
-              <h3 className={title}>Mobile-responsive design</h3>
-              <p className="mt-2 text-soft">Comfortable to use on phones, tablets and desktops.</p>
-            </div>
-          </li>
-          <li data-reveal="up" className={`${tile} lg:col-span-2`}>
-            <svg aria-hidden viewBox="0 0 72 72" className="size-18 -rotate-90 text-brand" fill="none" strokeWidth="5">
-              <circle cx="36" cy="36" r="32" stroke="#fff" strokeOpacity=".15" />
-              <circle className="draw draw-slow" pathLength="1" cx="36" cy="36" r="32" stroke="currentColor" />
-              <text x="36" y="37" transform="rotate(90 36 36)" fill="#fff" fontSize="17" fontWeight="700" textAnchor="middle" dominantBaseline="middle">1 yr</text>
-            </svg>
-            <div>
-              <h3 className={title}>Complimentary hosting</h3>
-              <p className="mt-2 text-soft">One year of hosting included. You own the domain.</p>
-            </div>
-          </li>
-          <li data-reveal="up" style={order(1)} className={`${tile} lg:col-span-2`}>
-            <div aria-hidden className="space-y-3 pt-2">
-              <span className="block h-2.5 w-4/5 rounded-full bg-white/20" />
-              <span className="relative block h-2.5 w-3/5 rounded-full bg-white/20"><i className="fresh absolute inset-0 rounded-full bg-brand" /></span>
-              <span className="block h-2.5 w-2/3 rounded-full bg-white/20" />
-            </div>
-            <div>
-              <h3 className={title}>Minor content updates</h3>
-              <p className="mt-2 text-soft">Small text and image changes{terms.minorUpdatesLimit ? `: ${terms.minorUpdatesLimit}` : ""}.</p>
-            </div>
-          </li>
-          <li data-reveal="up" style={order(2)} className={`${tile} sm:col-span-2 lg:col-span-2`}>
-            <svg aria-hidden viewBox="0 0 48 48" className="size-14 text-brand" fill="none" stroke="currentColor" strokeWidth="4"><path className="draw" pathLength="1" d="m6 26 12 12L42 10" /></svg>
-            <div>
-              <h3 className={title}>Technical bug fixes</h3>
-              <p className="mt-2 text-soft">If something on the site breaks, we repair it.</p>
-            </div>
-          </li>
-        </ul>
-
-        {approved.length > 0 && <p className="mt-6 text-center text-lg">Also included: {approved.join(", ")}.</p>}
-        <p className="mx-auto mt-10 max-w-3xl text-center text-soft">
-          <strong className="font-semibold text-white">Not part of the offer:</strong>{" "}
-          {excluded.map((e, i) => (i ? e.charAt(0).toLowerCase() + e.slice(1) : e)).join(", ")}, unless separately approved.
-        </p>
-      </div>
+        ))}
+      </ul>
+      {approved.length > 0 && <p className="mt-6 text-lg">Also included: {approved.join(", ")}.</p>}
     </section>
   );
 }
@@ -203,28 +161,24 @@ function WhatYouGet() {
 function Eligibility() {
   const accepted = structures.map((s) => (["LLPs", "OPCs"].includes(s) ? s : s.toLowerCase()));
   return (
-    <section id="eligibility" className="bg-ink-floor py-20 sm:py-28">
-      <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <h2 data-reveal="words" className="section-title"><Words text="Is your business" accent="eligible?" /></h2>
-          <p data-reveal="up" className="mt-5 text-lg text-soft">
-            We accept {accepted.slice(0, -1).join(", ")} and {accepted.at(-1)}.
+    <section id="eligibility" className="bg-surface py-20 sm:py-28">
+      <div className="wrap grid items-center gap-12 lg:grid-cols-[45fr_48fr] lg:gap-[7%]">
+        <div data-reveal="art" className="order-last mx-auto w-full max-w-md lg:order-none lg:max-w-none"><Illustration name="team" /></div>
+        <div>
+          <p className="kicker">Eligibility</p>
+          <h2 data-reveal="words" className="section-title mt-4"><Words text="Is this" accent="for you?" /></h2>
+          <p className="mt-7 text-lg leading-relaxed text-soft">
+            We welcome {accepted.slice(0, -1).join(", ")} and {accepted.at(-1)}. Individuals without an operational
+            business are not eligible.
             {terms.minimumOperatingMonths && ` Your business should have been operating for at least ${terms.minimumOperatingMonths} months.`}
           </p>
-          <p data-reveal="up" className="mt-5 text-lg">Individuals without an operational business are not eligible for this program.</p>
-          <Link href="/apply" data-track="eligibility" className="btn btn-brand mt-8">Check your eligibility</Link>
+          <ul className="mt-5">
+            {eligibility.map((e, i) => (
+              <li key={e.title} data-reveal="up" style={order(i)} className="flex gap-4 py-3 text-lg"><Icon name="check" className="mt-0.5 size-6 shrink-0 text-brand" />{e.title}</li>
+            ))}
+          </ul>
+          <Link href="/apply" data-track="eligibility" className="btn btn-brand mt-7">Check Eligibility &amp; Apply</Link>
         </div>
-        <ul className="space-y-3">
-          {eligibility.map((e) => (
-            <li key={e.title} data-reveal="up" className="card flex gap-5 rounded-2xl p-6">
-              <svg aria-hidden viewBox="0 0 24 24" className="mt-0.5 size-6 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2.5"><path className="draw" pathLength="1" d="m4 13 5 5L20 6" /></svg>
-              <div>
-                <h3 className="text-lg font-semibold tracking-tight">{e.title}</h3>
-                <p className="mt-1 text-soft">{e.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
@@ -237,15 +191,65 @@ function HowItWorks() {
     ["Development time", terms.developmentTimeline],
   ].filter((t): t is [string, string] => Boolean(t[1]));
   return (
-    <section id="how-it-works" className="bg-ink py-20 sm:py-28">
-      <div className="wrap">
-        <h2 data-reveal="words" className="section-title mx-auto max-w-2xl text-center"><Words text="From application to launch" accent="in seven steps." /></h2>
-        {timing.length > 0 && (
-          <dl className="mt-8 flex flex-wrap justify-center gap-x-10 gap-y-3 text-center">
-            {timing.map(([k, v]) => <div key={k}><dt className="text-soft">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
+    <section id="how-it-works" className="py-20 sm:py-28">
+      <div className="wrap grid gap-12 lg:grid-cols-[45fr_48fr] lg:gap-[7%]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="kicker">How it works</p>
+          <h2 data-reveal="words" className="section-title mt-4"><span className="block"><Words text="From application" /></span>{" "}<Words accent="to launch." start={2} /></h2>
+          {timing.length > 0 && (
+            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3">
+              {timing.map(([k, v]) => <div key={k}><dt className="text-soft">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
+            </dl>
+          )}
+          <div data-reveal="art" className="mx-auto mt-10 max-w-lg lg:max-w-none"><Illustration name="work" /></div>
+        </div>
+        <div className="steps relative lg:pt-4">
+          <span aria-hidden className="absolute bottom-16 left-[1.3rem] top-6 border-l border-dashed border-brand/40" />
+          <span aria-hidden className="rail-fill absolute bottom-16 left-[1.27rem] top-6 w-0.5 bg-brand" />
+          <ol className="space-y-9">
+            {steps.map((s, i) => (
+              <li key={s.title} className="relative flex gap-6">
+                <span aria-hidden className="step-dot grid size-[2.7rem] shrink-0 place-items-center rounded-full border border-brand/50 bg-brand font-display font-bold tabular-nums text-ink">{i + 1}</span>
+                <div>
+                  <h3 className="text-[1.45rem] font-bold leading-tight tracking-[-0.035em]">{s.title}</h3>
+                  <p className="mt-1.5 text-lg text-soft">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Terms() {
+  const list = excluded.map((e, i) => (i ? e.charAt(0).toLowerCase() + e.slice(1) : e));
+  const items = [
+    ["What’s included", "Five selected businesses receive a new static site or a redesign, one year of hosting, minor updates and technical bug fixes. Selection is not guaranteed."],
+    ["What you cover", `You buy and renew your domain. ${terms.hostingRenewalPolicy ?? "Hosting renewal terms after year one are still to be confirmed."}`],
+    ["What’s outside the offer", `${list.slice(0, -1).join(", ")} and ${list.at(-1)} require separate approval. You don’t have to buy any additional services.`],
+  ];
+  return (
+    <section id="terms" className="bg-surface py-20 sm:py-28">
+      <div className="wrap grid items-center gap-12 lg:grid-cols-[45fr_48fr] lg:gap-[7%]">
+        <div data-reveal="art" className="order-last mx-auto w-full max-w-md lg:order-none lg:max-w-none"><Illustration name="terms" /></div>
+        <div>
+          <p className="kicker">Program terms</p>
+          <h2 data-reveal="words" className="section-title mt-4"><Words text="Terms of" accent="Service." /></h2>
+          <dl className="mt-8 space-y-6">
+            {items.map(([k, v], i) => (
+              <div key={k} data-reveal="up" style={order(i)}>
+                <dt className="font-display text-[1.35rem] font-bold tracking-[-0.035em]">{k}</dt>
+                <dd className="mt-2 text-lg leading-relaxed text-soft">{v}</dd>
+              </div>
+            ))}
           </dl>
-        )}
-        <Steps />
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/terms" className="btn btn-ghost">Read the full terms</Link>
+            <Link href="/privacy" className="btn btn-ghost">Privacy Policy</Link>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -274,23 +278,25 @@ function Portfolio() {
 
 function Faqs() {
   return (
-    <section id="faqs" className="bg-ink-floor py-20 sm:py-28">
-      <div className="mx-auto max-w-3xl px-5">
-        <h2 data-reveal="words" className="section-title text-center"><Words text="Questions," accent="answered plainly." /></h2>
-        <div className="mt-12 border-t border-line">
+    <section id="faqs" className="py-20 sm:py-28">
+      <div className="wrap grid gap-10 lg:grid-cols-[45fr_48fr] lg:gap-[7%]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="kicker">FAQs</p>
+          <h2 data-reveal="words" className="section-title mt-4"><Words text="Got" accent="questions?" /></h2>
+          <div data-reveal="art" className="mx-auto mt-8 max-w-lg lg:max-w-none"><Illustration name="faq" /></div>
+          <p className="mt-6 text-center text-soft">Still curious? <a className="link" href={`mailto:${company.email}`}>Ask our team</a></p>
+        </div>
+        <div>
           {faqs.map((f) => (
-            <details key={f.q} name="faq" data-reveal="up" className="faq border-b border-line">
-              <summary className="flex min-h-16 list-none items-center justify-between gap-6 py-4 transition-colors hover:text-brand">
-                <h3 className="text-lg font-semibold">{f.q}</h3>
-                <span aria-hidden className="faq-mark grid size-9 shrink-0 place-items-center rounded-full border border-line text-xl leading-none text-brand transition-transform duration-300">+</span>
+            <details key={f.q} name="faq" className="faq border-b border-line">
+              <summary className="flex min-h-16 list-none items-center justify-between gap-5 py-5 transition-colors hover:text-brand">
+                <h3 className="text-pretty font-sans text-[1.06rem] font-semibold leading-snug">{f.q}</h3>
+                <svg aria-hidden viewBox="0 0 24 24" className="faq-mark size-5 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 4v16M4 12h16" /></svg>
               </summary>
               <p className="max-w-2xl pb-7 leading-relaxed text-soft">{f.a}</p>
             </details>
           ))}
         </div>
-        <p className="mt-8 text-center text-soft">
-          Something else on your mind? Write to <a className="link" href={`mailto:${company.email}`}>{company.email}</a>.
-        </p>
       </div>
     </section>
   );
@@ -298,14 +304,10 @@ function Faqs() {
 
 function FinalCta() {
   return (
-    <section className="bg-ink py-20 sm:py-28">
+    <section className="border-t border-line bg-[radial-gradient(at_50%_100%,rgb(225_213_55/0.09),transparent_65%)] py-20 text-center sm:py-28">
       <div className="wrap">
-        <div data-reveal="up" className="card relative overflow-hidden rounded-3xl px-6 py-16 text-center sm:py-24">
-          <div aria-hidden className="glow absolute -bottom-80 left-1/2 size-[44rem] -translate-x-1/2" />
-          <h2 data-reveal="words" className="section-title relative mx-auto max-w-2xl"><Words text="Could your business be" accent="one of the five?" /></h2>
-          <p className="relative mx-auto mt-5 max-w-xl text-lg text-soft">Five questions tell you if you are eligible. If you are, carry straight on with the application.</p>
-          <Link href="/apply" data-track="final" className="btn btn-brand relative mt-9">Check Eligibility &amp; Apply</Link>
-        </div>
+        <h2 data-reveal="words" className="section-title"><Words text="Ready to" accent="go live?" /></h2>
+        <Link href="/apply" data-track="final" className="btn btn-brand mt-8">Check Eligibility &amp; Apply</Link>
       </div>
     </section>
   );

@@ -35,7 +35,7 @@ const MESSAGES: Record<string, string> = {
 };
 const FALLBACK = `We could not submit your application. Your answers are still here, so please try again in a moment. If it keeps failing, write to ${company.email}.`;
 
-type Screen = "form" | "ineligible" | "closed";
+type Screen = "form" | "ineligible" | "closed" | "applied";
 
 export function ApplicationForm() {
   const router = useRouter();
@@ -126,6 +126,12 @@ export function ApplicationForm() {
       if (failed.length) return setScreen("ineligible");
       if (!open) return setScreen("closed");
     }
+    if (steps[step].fields.some((f) => f.name === "email")) {
+      setBusy(true);
+      const applied = await hasApplied(getValues(), steps[step].fields.map((f) => f.name));
+      setBusy(false);
+      if (applied) return setScreen("applied");
+    }
     track("application_step_completed", { step: steps[step].id, step_number: step + 1 });
     go(step + 1);
   };
@@ -158,6 +164,7 @@ export function ApplicationForm() {
     setBusy(false);
     setCaptcha("");
     setAttempt((n) => n + 1);
+    if (body.error === "already_applied") return setScreen("applied");
     if (body.error === "invalid" && typeof body.step === "number") {
       go(body.step);
       const names = Object.entries(body.errors ?? {});
@@ -176,7 +183,7 @@ export function ApplicationForm() {
     <div className="relative overflow-clip bg-ink-deep">
     <div aria-hidden className="glow absolute -right-60 -top-80 size-[48rem]" />
     <div className="relative mx-auto w-full max-w-3xl px-4 py-10 sm:px-5 sm:py-16">
-      <h1 className="text-center font-medium text-soft">Apply to the {campaign.name}</h1>
+      <h1 className="kicker justify-center">Apply to the {campaign.name}</h1>
       <div className="mb-6 mt-6">
         <div className="mb-3 flex justify-between gap-4 text-sm">
           <span className="font-medium">Step {step + 1} of {TOTAL}</span>
@@ -194,10 +201,10 @@ export function ApplicationForm() {
         </div>
       </div>
 
-      <form noValidate className="relative overflow-x-clip rounded-3xl border border-line bg-ink p-5 sm:p-10" onSubmit={(e) => void handleSubmit(step === REVIEW ? submit : next)(e)}>
+      <form noValidate className="relative overflow-x-clip rounded-3xl border border-line bg-surface p-5 sm:p-10" onSubmit={(e) => void handleSubmit(step === REVIEW ? submit : next)(e)}>
         {/* No entrance on the first screen: it would delay the largest paint. */}
         <div key={step} className={reached > 0 ? "step-in" : undefined} style={{ "--from": forward ? "1.75rem" : "-1.75rem" } as CSSProperties}>
-          <h2 ref={heading} tabIndex={-1} className="text-3xl font-bold tracking-tight outline-none">{title}</h2>
+          <h2 ref={heading} tabIndex={-1} className="text-4xl font-bold tracking-[-0.05em] outline-none sm:text-5xl">{title}</h2>
           <p className="mb-9 mt-2 text-lg text-soft">
             {current?.intro ?? "Check your answers. You can change any section before you submit."}
           </p>
@@ -259,6 +266,21 @@ async function reportEligibility(v: Values): Promise<boolean> {
   }
 }
 
+/** True only when the server is sure; a failed check never blocks the applicant. */
+async function hasApplied(v: Values, names: string[]): Promise<boolean> {
+  try {
+    const res = await fetch("/api/applications/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(names.map((n) => [n, v[n]]))),
+      signal: AbortSignal.timeout(6000),
+    });
+    return res.ok && (await res.json()).applied === true;
+  } catch {
+    return false;
+  }
+}
+
 function Review({ values, onEdit }: { values: Values; onEdit: (step: number) => void }) {
   return (
     <div className="space-y-4">
@@ -312,7 +334,7 @@ function Declarations({ register, errors }: Pick<Parameters<typeof FieldControl>
         {declarations.map((d) => box(d.name, d.label))}
         {box(TERMS_CONSENT, (
           <>
-            I accept the <Link className="link" href="/terms" target="_blank">Terms and Conditions</Link> and{" "}
+            I accept the <Link className="link" href="/terms" target="_blank">Terms of Service</Link> and{" "}
             <Link className="link" href="/privacy" target="_blank">Privacy Policy</Link>.
           </>
         ))}
@@ -329,20 +351,31 @@ function Declarations({ register, errors }: Pick<Parameters<typeof FieldControl>
 const REASONS: Record<string, string> = {
   operational: "The business needs to be operating today.",
   authorized: "The application has to come from the owner or an authorised decision-maker.",
-  hasProof: "We need business registration or other legitimate business proof.",
+  hasProof: "Only registered businesses, or those with other valid business proof, can apply.",
   hasDomain: "Selected businesses need their own domain name.",
   canProvideContent: "We need your business information, content and images to build the website.",
 };
 
-function Stopped({ screen, values, onBack }: { screen: Screen; values: Values; onBack: () => void }) {
+const TITLES: Record<Exclude<Screen, "form">, string> = {
+  closed: "Applications are closed right now",
+  ineligible: "Sorry, you can’t apply with these answers",
+  applied: "You’ve already applied",
+};
+
+function Stopped({ screen, values, onBack }: { screen: Exclude<Screen, "form">; values: Values; onBack: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
   return (
     <div className="step-in mx-auto min-h-[60vh] w-full max-w-3xl px-5 py-16 sm:py-24">
       <h1 ref={heading} tabIndex={-1} className="section-title outline-none">
-        {screen === "closed" ? "Applications are closed right now" : "This program isn’t the right fit just yet"}
+        {TITLES[screen]}
       </h1>
-      {screen === "closed" ? (
+      {screen === "applied" ? (
+        <p className="mt-4 max-w-xl text-lg text-soft">
+          Each business can apply once, and we already have an application with these details. There&rsquo;s nothing more to
+          do. To correct something in it, write to <a className="link" href={`mailto:${company.email}`}>{company.email}</a>.
+        </p>
+      ) : screen === "closed" ? (
         <p className="mt-4 max-w-xl text-lg text-soft">Thank you for your interest. You can still talk to us about a website for your business.</p>
       ) : (
         <>

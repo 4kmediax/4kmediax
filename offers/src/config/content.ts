@@ -1,24 +1,24 @@
 import { campaign, terms } from "./campaign.ts";
 
 export const eligibility = [
-  { title: "Run a genuine, active business", text: "It has to be trading today, not planned." },
-  { title: "Have business registration or proof", text: "GST registration works. So does other legitimate business proof." },
-  { title: "Be the owner or decision-maker", text: "Or be formally authorised to act for the business." },
-  { title: "Own a domain, or be ready to buy one", text: "The domain stays yours, and so does its renewal." },
-  { title: "Provide your content and images", text: "Your business details, photos and brand assets." },
-  { title: "Join a short verification consultation", text: "About 15 minutes, only if you are shortlisted." },
+  { title: "You run an active business.", text: "It has to be trading today, not planned." },
+  { title: "You have registration or other valid business proof.", text: "GST registration works. So does other legitimate business proof." },
+  { title: "You’re the owner or an authorised decision-maker.", text: "Applications have to come from someone who can act for the business." },
+  { title: "You own a domain or are willing to buy one.", text: "The domain stays yours, and so does its renewal." },
+  { title: "You can supply business information, copy and images.", text: "Your business details, photos and brand assets." },
+  { title: "You can join a 15-minute verification consultation.", text: "Only if you are shortlisted." },
 ];
 
 export const structures = ["Sole proprietorships", "Partnerships", "LLPs", "OPCs", "Companies"];
 
 export const steps = [
-  { title: "Check eligibility", text: "Five yes-or-no questions. You know straight away whether to continue." },
-  { title: "Submit your application", text: "Tell us about the business and what the website needs to do. No documents at this stage." },
-  { title: "Business verification", text: "If you are shortlisted, we ask for supporting proof through a secure process." },
-  { title: "Consultation", text: "A 15-minute conversation about your goals, content and scope." },
-  { title: "Final selection", text: "Our team reviews every shortlisted business and chooses five." },
-  { title: "Website development", text: "We design and build the website using the content you provide." },
-  { title: "Website launch", text: "Your site goes live on your own domain, with one year of hosting included." },
+  { title: "Check eligibility", text: "Confirm that your business meets the criteria." },
+  { title: "Submit application", text: "Tell us what you do and what your customers need." },
+  { title: "Business verification", text: "Our team checks your business details and proof." },
+  { title: "Consultation", text: "Shortlisted applicants join a 15-minute call." },
+  { title: "Final selection", text: "We choose five businesses based on fit and readiness." },
+  { title: "Website development", text: "We build your site using the content you provide." },
+  { title: "Website launch", text: "Your website goes live on your own domain." },
 ];
 
 export const excluded = [
@@ -84,9 +84,10 @@ export const faqs: Faq[] = [
 ];
 
 export const nav = [
-  { href: "/#program", label: "About the Program" },
+  { href: "/#program", label: "The Program" },
   { href: "/#eligibility", label: "Eligibility" },
   { href: "/#how-it-works", label: "How It Works" },
+  { href: "/#terms", label: "Terms" },
   { href: "/#faqs", label: "FAQs" },
 ];
 

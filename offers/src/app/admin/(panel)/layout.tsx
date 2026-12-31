@@ -10,7 +10,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <>
       <header className="border-b border-line bg-ink-deep">
         <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
-          <Link href="/admin" aria-label="4KMEDIA applications"><Logo priority /></Link>
+          <Link href="/admin"><Logo /><span className="sr-only">applications</span></Link>
           <nav aria-label="Admin" className="flex">
             <Link className={link} href="/admin">Applications</Link>
             <Link className={link} href="/admin/audit">Audit log</Link>

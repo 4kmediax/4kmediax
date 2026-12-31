@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Sign in" };
 export default function LoginPage() {
   return (
     <main className="mx-auto max-w-sm px-5 py-20">
-      <Logo priority />
+      <Logo />
       <h1 className="mb-8 mt-10 text-3xl font-bold tracking-tight">Program admin</h1>
       <ActionForm action={login} submit="Sign in" className="space-y-5">
         <Labelled label="Email address"><input name="email" type="email" required autoComplete="username" className={control} /></Labelled>
