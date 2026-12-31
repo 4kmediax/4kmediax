@@ -9,7 +9,7 @@ export function BuildVisual() {
   return (
     <figure className="w-full">
       <div
-        className="build relative overflow-hidden rounded-2xl border border-white/20 bg-white shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)] focus-within:outline-3 focus-within:outline-offset-4 focus-within:outline-brand"
+        className="build relative overflow-hidden rounded-3xl border-[6px] border-ink bg-white focus-within:outline-3 focus-within:outline-offset-4 focus-within:outline-white"
         data-auto={cut === null}
         style={cut === null ? undefined : ({ "--cut": `${cut}%` } as CSSProperties)}
       >
@@ -35,7 +35,7 @@ export function BuildVisual() {
           className="absolute inset-0 size-full cursor-ew-resize touch-pan-y opacity-0"
         />
       </div>
-      <figcaption className="mt-4 flex justify-between text-sm text-soft">
+      <figcaption className="mt-3 flex justify-between text-sm font-semibold text-ink lg:hidden">
         <span>From wireframe</span>
         <span className="hidden sm:inline">Drag to compare</span>
         <span>to live website</span>

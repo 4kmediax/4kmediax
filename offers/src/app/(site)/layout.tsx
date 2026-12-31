@@ -1,6 +1,7 @@
 import { Analytics } from "@/components/site/Analytics";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
+import { Reveal } from "@/components/site/Reveal";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -11,6 +12,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">{children}</main>
       <Footer />
+      <Reveal />
       <Analytics />
     </>
   );

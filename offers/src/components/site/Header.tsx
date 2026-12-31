@@ -43,7 +43,7 @@ export function Header() {
           <a href={company.website} className="rounded-lg px-3 py-3 text-sm font-medium text-soft hover:text-white">
             4kmedia.in <span aria-hidden>↗</span>
           </a>
-          <Link href="/apply" data-track="header" className="btn btn-brand ml-3 min-h-11 px-5 py-2 text-sm">
+          <Link href="/apply" data-track="header" className="btn btn-brand ml-3 min-h-11 px-6 py-2 text-sm">
             Apply Now
           </Link>
         </nav>
@@ -73,7 +73,7 @@ export function Header() {
         <ul className="wrap py-4">
           {[...nav, { href: company.website, label: "Visit 4kmedia.in" }].map((n) => (
             <li key={n.href} className="border-b border-line">
-              <Link href={n.href} onClick={() => setOpen(false)} className="block py-4 text-2xl font-semibold tracking-tight">
+              <Link href={n.href} onClick={() => setOpen(false)} className="block py-4 text-2xl font-extrabold tracking-[-0.045em]">
                 {n.label}
               </Link>
             </li>

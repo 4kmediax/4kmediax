@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { BuildVisual } from "@/components/site/BuildVisual";
+import { Mark } from "@/components/site/Mark";
 import { campaign, company, extras, projects, siteUrl, terms } from "@/config/campaign";
 import { eligibility, excluded, faqs, seo, steps, structures } from "@/config/content";
 
@@ -37,6 +39,8 @@ const structuredData = {
   ],
 };
 
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
+
 export default function Home() {
   return (
     <>
@@ -51,7 +55,7 @@ export default function Home() {
         {projects.length > 0 && <Portfolio />}
         <Faqs />
         <FinalCta />
-        <div className="sticky bottom-0 z-30 border-t border-line bg-ink-deep p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+        <div className="sticky bottom-0 z-30 border-t border-line bg-ink p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
           <Link href="/apply" data-track="mobile_sticky" className="btn btn-brand w-full">Apply Now</Link>
         </div>
       </div>
@@ -61,25 +65,39 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="overflow-x-clip bg-ink-deep">
-      <div className="wrap grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:py-20">
-        <div>
-          <p className="font-medium text-brand">{campaign.eyebrow}</p>
-          <h1 className="mt-5 text-[clamp(2.5rem,4.7vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.045em]">
-            <span className="block">Your Business.</span>{" "}
-            <span className="block">Your Website.</span>{" "}
-            <span className="block text-brand">Zero Development Cost.</span>
-          </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-soft sm:text-xl">
-            We&rsquo;re selecting five eligible businesses to receive a professionally developed website with one year of
-            complimentary hosting.
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/apply" data-track="hero" className="btn btn-brand">Check Eligibility &amp; Apply</Link>
-            <a href="#program" className="btn btn-ghost">Explore the Program</a>
+    <section className="on-light overflow-x-clip bg-brand text-ink">
+      <div className="wrap pt-8 lg:pt-10">
+        <p className="text-lg font-semibold">{campaign.eyebrow}</p>
+        <h1 className="mt-4 text-[min(10vw,6rem)] font-extrabold leading-[0.92] tracking-[-0.06em] lg:text-[min(7vw,6.25rem)]">
+          <span className="block">Your Business.</span>{" "}
+          <span className="block">Your Website.</span>{" "}
+          <span className="hero-slab -ml-[0.12em] mt-[0.06em] inline-block rounded-[0.16em] bg-ink px-[0.16em] pb-[0.12em] pt-[0.04em] text-brand">
+            Zero Development Cost.
+          </span>
+        </h1>
+        <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+          <div className="lg:pb-20">
+            <p className="max-w-xl text-xl font-medium leading-snug sm:text-2xl">
+              We&rsquo;re selecting five eligible businesses to receive a professionally developed website with one year of
+              complimentary hosting.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-start xl:flex-row">
+              <Link href="/apply" data-track="hero" className="btn btn-ink">Check Eligibility &amp; Apply</Link>
+              <a href="#program" className="btn border-2 border-ink hover:bg-ink hover:text-white">Explore the Program</a>
+            </div>
+          </div>
+          <div className="relative z-10 -mb-20 sm:-mb-28">
+            <div className="hero-frame -rotate-2"><BuildVisual /></div>
+            <div aria-hidden className="hero-seal pointer-events-none absolute -right-3 -top-10 size-28 sm:-right-8 sm:-top-14 sm:size-40">
+              <svg viewBox="0 0 200 200" className="seal-turn size-full">
+                <circle cx="100" cy="100" r="98" fill="#fff" />
+                <path id="seal" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0" fill="none" />
+                <text fill="#11181f" fontSize="21" fontWeight="800"><textPath href="#seal" textLength="452">Free Website Program 2027 • Five places • </textPath></text>
+              </svg>
+              <Mark className="absolute inset-0 m-auto h-2/5 text-ink" />
+            </div>
           </div>
         </div>
-        <BuildVisual />
       </div>
     </section>
   );
@@ -92,12 +110,12 @@ function Highlights() {
     [`${campaign.hostingYears} Year`, "Free Hosting"],
   ];
   return (
-    <section aria-label="Campaign highlights" className="border-y border-line">
-      <dl className="wrap grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        {items.map(([value, label]) => (
-          <div key={label} className="flex items-baseline justify-between gap-4 py-6 sm:flex-col sm:items-start sm:justify-start sm:gap-2 sm:px-8 sm:py-10 sm:first:pl-0">
-            <dt className="order-2 text-soft">{label}</dt>
-            <dd className="text-4xl font-bold tracking-tight sm:text-6xl">{value}</dd>
+    <section aria-label="Campaign highlights" className="overflow-x-clip bg-ink pt-36 sm:pt-48">
+      <dl className="wrap flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
+        {items.map(([value, label], i) => (
+          <div key={label} data-reveal="up" style={order(i)} className="flex flex-col-reverse">
+            <dt className="mb-6 text-xl font-semibold">{label}</dt>
+            <dd className={`text-[clamp(6rem,15vw,12.5rem)] font-extrabold leading-[0.95] tracking-[-0.07em] ${i === 1 ? "text-white" : "text-brand"}`}>{value}</dd>
           </div>
         ))}
       </dl>
@@ -110,82 +128,71 @@ function WhatYouGet() {
     ...extras.filter((e) => e.approved).map((e) => e.label),
     ...(terms.maximumPages ? [`Up to ${terms.maximumPages} pages`] : []),
   ];
-  const tile = "flex flex-col justify-between gap-10 rounded-2xl border border-line bg-surface p-7";
+  const tile = "tile flex min-h-72 flex-col justify-between gap-10 overflow-hidden rounded-[2rem] p-7 sm:p-9";
+  const title = "text-3xl font-extrabold leading-none tracking-[-0.04em] lg:text-4xl";
   return (
-    <section id="program" className="py-20 sm:py-28">
+    <section id="program" className="overflow-x-clip bg-ink py-20 sm:py-28">
       <div className="wrap">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <h2 className="section-title">A real business website, built by our team.</h2>
-          <p className="max-w-xl text-lg text-soft lg:justify-self-end">
-            This is a selective growth initiative, not a random giveaway. Five businesses get the same professional
-            static website work we do for clients.
-          </p>
-        </div>
+        <h2 data-reveal="up" className="section-title max-w-5xl">A real business website, built by our team.</h2>
+        <p data-reveal="up" className="mt-6 max-w-2xl text-xl text-soft">
+          This is a selective growth initiative, not a random giveaway. Five businesses get the same professional static
+          website work we do for clients.
+        </p>
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          <li className="on-brand relative flex min-h-80 flex-col justify-end overflow-hidden rounded-2xl bg-brand p-7 text-ink sm:col-span-2 lg:col-span-3 lg:row-span-2 lg:p-10">
-            <svg aria-hidden viewBox="0 0 790 1100" className="absolute -right-10 -top-16 h-[95%] opacity-[0.13]" fill="currentColor">
-              <path fillRule="evenodd" d="M196 9 370 385 788 109 453 574 689 1098 282 1060 264 639 0 886ZM198 352 259 493 117 651Z" />
-              <circle cx="358" cy="83" r="82" />
-            </svg>
-            <h3 className="relative max-w-sm text-3xl font-bold leading-tight tracking-tight lg:text-4xl">Professional static website development</h3>
-            <p className="relative mt-4 max-w-md text-lg">Designed and developed by 4KMEDIA around your business, at zero development cost.</p>
+          <li data-reveal="pop" className="tile relative flex min-h-[30rem] flex-col justify-end overflow-hidden rounded-[2rem] bg-brand p-7 text-ink sm:col-span-2 sm:p-10 lg:col-span-3 lg:row-span-2">
+            <Mark className="absolute -right-2 -top-6 h-[42%] rotate-6" />
+            <h3 className="relative text-5xl font-extrabold leading-[0.92] tracking-[-0.055em] lg:text-6xl">Professional static website development</h3>
+            <p className="relative mt-4 max-w-md text-lg font-medium">Designed and developed by 4KMEDIA around your business, at zero development cost.</p>
           </li>
-          <li className={`${tile} sm:col-span-2 lg:col-span-3`}>
-            <div aria-hidden className="flex items-center gap-4">
-              <span className="h-14 flex-1 rounded-lg border border-dashed border-white/35" />
-              <span className="text-brand">→</span>
-              <span className="flex h-14 flex-1 items-end gap-1.5 rounded-lg bg-white p-2.5">
-                <i className="h-full w-1/2 rounded-sm bg-brand" /><i className="h-2 flex-1 rounded-sm bg-ink/25" />
+          <li data-reveal="pop" style={order(1)} className={`${tile} bg-white text-ink sm:col-span-2 lg:col-span-3`}>
+            <div aria-hidden className="relative h-24">
+              <span className="absolute inset-0 grid grid-cols-[1fr_2fr] gap-2 rounded-2xl border-2 border-dashed border-ink/40 p-3">
+                <i className="rounded-lg border-2 border-dashed border-ink/30" /><i className="rounded-lg border-2 border-dashed border-ink/30" />
+              </span>
+              <span className="fresh absolute inset-0 grid grid-cols-[1fr_2fr] gap-2 rounded-2xl bg-ink p-3">
+                <i className="rounded-lg bg-white" /><i className="rounded-lg bg-brand" />
               </span>
             </div>
             <div>
-              <h3 className="text-xl font-semibold">New website or existing website redesign</h3>
-              <p className="mt-2 text-soft">Start from nothing, or replace the site you have outgrown.</p>
+              <h3 className={title}>New website or existing website redesign</h3>
+              <p className="mt-3 text-lg">Start from nothing, or replace the site you have outgrown.</p>
             </div>
           </li>
-          <li className={`${tile} sm:col-span-2 lg:col-span-3`}>
-            <div aria-hidden className="flex h-16 items-end gap-3">
-              <span className="h-16 w-28 rounded-md border-2 border-white/60" />
-              <span className="h-13 w-10 rounded-md border-2 border-white/60" />
-              <span className="h-10 w-5.5 rounded border-2 border-brand" />
-            </div>
+          <li data-reveal="pop" style={order(2)} className={`${tile} bg-surface sm:col-span-2 lg:col-span-3`}>
+            <span aria-hidden className="device flex flex-col gap-2 rounded-2xl border-4 border-brand p-2.5">
+              <i className="flex-1 rounded-md bg-brand" /><i className="h-2 rounded bg-white" /><i className="h-2 w-2/3 rounded bg-white/50" />
+            </span>
             <div>
-              <h3 className="text-xl font-semibold">Mobile-responsive design</h3>
-              <p className="mt-2 text-soft">Comfortable to use on phones, tablets and desktops.</p>
+              <h3 className={title}>Mobile-responsive design</h3>
+              <p className="mt-3 text-lg text-soft">Comfortable to use on phones, tablets and desktops.</p>
             </div>
           </li>
-          <li className={`${tile} lg:col-span-2`}>
-            <p aria-hidden className="text-5xl font-bold tracking-tight text-brand">1 year</p>
+          <li data-reveal="pop" className={`${tile} bg-surface lg:col-span-2`}>
+            <p aria-hidden className="text-8xl font-extrabold leading-none tracking-[-0.07em] text-brand">1 yr</p>
             <div>
-              <h3 className="text-xl font-semibold">Complimentary hosting</h3>
-              <p className="mt-2 text-soft">One year of hosting included. You own the domain.</p>
+              <h3 className={title}>Complimentary hosting</h3>
+              <p className="mt-3 text-lg text-soft">One year of hosting included. You own the domain.</p>
             </div>
           </li>
-          <li className={`${tile} lg:col-span-2`}>
-            <div aria-hidden className="space-y-2">
-              <span className="block h-2.5 w-4/5 rounded bg-white/20" />
-              <span className="block h-2.5 w-3/5 rounded bg-brand" />
-              <span className="block h-2.5 w-2/3 rounded bg-white/20" />
-            </div>
+          <li data-reveal="pop" style={order(1)} className={`${tile} bg-brand text-ink lg:col-span-2`}>
+            <p aria-hidden className="text-3xl font-bold leading-tight tracking-tight"><s className="opacity-60">Old hours</s><br /><span className="fresh inline-block bg-ink px-2 text-brand">New hours</span></p>
             <div>
-              <h3 className="text-xl font-semibold">Minor content updates</h3>
-              <p className="mt-2 text-soft">Small text and image changes{terms.minorUpdatesLimit ? `: ${terms.minorUpdatesLimit}` : ""}.</p>
+              <h3 className={title}>Minor content updates</h3>
+              <p className="mt-3 text-lg">Small text and image changes{terms.minorUpdatesLimit ? `: ${terms.minorUpdatesLimit}` : ""}.</p>
             </div>
           </li>
-          <li className={`${tile} sm:col-span-2 lg:col-span-2`}>
-            <svg aria-hidden viewBox="0 0 48 48" className="size-11 text-brand" fill="none" stroke="currentColor" strokeWidth="4">
-              <path d="m6 26 12 12L42 10" />
-            </svg>
+          <li data-reveal="pop" style={order(2)} className={`${tile} bg-white text-ink sm:col-span-2 lg:col-span-2`}>
+            <svg aria-hidden viewBox="0 0 48 48" className="size-24" fill="none" stroke="currentColor" strokeWidth="8"><path className="draw" d="m5 25 13 13L43 9" /></svg>
             <div>
-              <h3 className="text-xl font-semibold">Technical bug fixes</h3>
-              <p className="mt-2 text-soft">If something on the site breaks, we repair it.</p>
+              <h3 className={title}>Technical bug fixes</h3>
+              <p className="mt-3 text-lg">If something on the site breaks, we repair it.</p>
             </div>
           </li>
         </ul>
 
-        {approved.length > 0 && <p className="mt-6 text-lg">Also included: {approved.join(", ")}.</p>}
-        <p className="mt-8 max-w-3xl text-soft">
+        {approved.length > 0 && <p className="mt-6 text-xl">Also included: {approved.join(", ")}.</p>}
+        <p className="mt-10 max-w-3xl text-lg text-soft">
           <strong className="font-semibold text-white">Not part of the offer:</strong>{" "}
           {excluded.map((e, i) => (i ? e.charAt(0).toLowerCase() + e.slice(1) : e)).join(", ")}, unless separately approved.
         </p>
@@ -195,33 +202,32 @@ function WhatYouGet() {
 }
 
 function Eligibility() {
+  const accepted = structures.map((s) => (["LLPs", "OPCs"].includes(s) ? s : s.toLowerCase()));
   return (
-    <section id="eligibility" className="border-t border-line bg-ink-deep py-20 sm:py-28">
-      <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="section-title">Is your business eligible?</h2>
-          <p className="mt-6 text-lg text-soft">
-            We accept {structures.map((s, i) => (i === 0 || s === "Companies" || s === "Partnerships" ? s.toLowerCase() : s)).join(", ").replace(/, ([^,]*)$/, " and $1")}.
+    <section id="eligibility" className="on-light overflow-x-clip bg-white py-20 text-ink sm:py-28">
+      <div className="wrap">
+        <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+          <h2 data-reveal="up" className="section-title">Is your business eligible?</h2>
+          <p data-reveal="up" className="text-xl">
+            We accept {accepted.slice(0, -1).join(", ")} and {accepted.at(-1)}.
+            {terms.minimumOperatingMonths && ` Your business should have been operating for at least ${terms.minimumOperatingMonths} months.`}
           </p>
-          {terms.minimumOperatingMonths && (
-            <p className="mt-4 text-lg text-soft">Your business should have been operating for at least {terms.minimumOperatingMonths} months.</p>
-          )}
-          <p className="mt-6 rounded-xl border border-brand/50 p-5">
-            Individuals without an operational business are not eligible for this program.
-          </p>
-          <Link href="/apply" data-track="eligibility" className="btn btn-brand mt-8">Check your eligibility</Link>
         </div>
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="mt-12 border-t-4 border-ink">
           {eligibility.map((e) => (
-            <li key={e.title} className="flex gap-5 py-6">
-              <svg aria-hidden viewBox="0 0 24 24" className="mt-1 size-6 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m4 13 5 5L20 6" /></svg>
-              <div>
-                <h3 className="text-xl font-semibold tracking-tight">{e.title}</h3>
-                <p className="mt-1.5 text-soft">{e.text}</p>
+            <li key={e.title} data-reveal="left" className="border-b-4 border-ink">
+              <div className="group -mx-4 grid gap-x-8 gap-y-1 rounded-2xl px-4 py-6 transition-colors hover:bg-brand sm:grid-cols-[3.5rem_1.6fr_1fr] sm:items-center">
+                <svg aria-hidden viewBox="0 0 24 24" className="size-11" fill="none" stroke="currentColor" strokeWidth="4.5"><path className="draw" d="m3 13 6 6L21 5" /></svg>
+                <h3 className="text-2xl font-extrabold leading-tight tracking-[-0.035em] sm:text-3xl">{e.title}</h3>
+                <p className="text-lg">{e.text}</p>
               </div>
             </li>
           ))}
         </ul>
+        <div className="mt-10 flex flex-col gap-6 rounded-[2rem] bg-ink p-7 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <p className="max-w-2xl text-2xl font-bold leading-tight tracking-tight">Individuals without an operational business are not eligible for this program.</p>
+          <Link href="/apply" data-track="eligibility" className="btn btn-brand shrink-0">Check your eligibility</Link>
+        </div>
       </div>
     </section>
   );
@@ -233,24 +239,29 @@ function HowItWorks() {
     ["Selection", terms.selectionDate],
     ["Development time", terms.developmentTimeline],
   ].filter((t): t is [string, string] => Boolean(t[1]));
+  const looks = ["bg-brand text-ink", "bg-white text-ink", "bg-surface text-white border-2 border-white/25"];
   return (
-    <section id="how-it-works" className="border-t border-line py-20 sm:py-28">
-      <div className="wrap">
-        <h2 className="section-title max-w-2xl">From application to launch in seven steps.</h2>
-        {timing.length > 0 && (
-          <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3">
-            {timing.map(([k, v]) => <div key={k}><dt className="text-soft">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
-          </dl>
-        )}
-        <ol className="track relative mt-14">
-          <li aria-hidden className="absolute bottom-6 left-[1.4rem] top-6 w-0.5 bg-white/15 md:left-1/3">
-            <span className="track-fill block h-full bg-brand" />
-          </li>
+    <section id="how-it-works" className="bg-ink py-20 sm:py-28">
+      <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 data-reveal="up" className="section-title">From application to launch in seven steps.</h2>
+          {timing.length > 0 && (
+            <dl className="mt-8 space-y-3 text-lg">
+              {timing.map(([k, v]) => <div key={k}><dt className="text-soft">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
+            </dl>
+          )}
+        </div>
+        {/* A deck: each card sticks a little lower than the last, so finished steps stay visible as edges. */}
+        <ol className="space-y-5">
           {steps.map((s, i) => (
-            <li key={s.title} className="relative grid gap-1.5 pb-12 pl-16 last:pb-0 md:grid-cols-3 md:gap-0 md:pl-0">
-              <h3 className="text-xl font-semibold tracking-tight md:pr-14 md:pt-2 md:text-right md:text-2xl">{s.title}</h3>
-              <span aria-hidden className="absolute left-0 top-0 grid size-11 place-items-center rounded-full border-2 border-brand bg-ink font-bold tabular-nums text-brand md:left-1/3 md:-translate-x-[1.3rem]">{i + 1}</span>
-              <p className="text-lg text-soft md:col-span-2 md:pl-14 md:pt-2.5">{s.text}</p>
+            <li key={s.title} className="sticky" style={{ top: `calc(5.5rem + ${i} * 0.8rem)` }}>
+              <div className={`flex min-h-80 flex-col justify-between gap-8 rounded-[2rem] p-7 sm:min-h-72 sm:p-9 ${looks[i % 3]}`}>
+                <span aria-hidden className="text-8xl font-extrabold leading-[0.8] tracking-[-0.07em] sm:text-9xl">{i + 1}</span>
+                <div>
+                  <h3 className="text-3xl font-extrabold leading-none tracking-[-0.045em] sm:text-4xl">{s.title}</h3>
+                  <p className="mt-3 max-w-lg text-lg">{s.text}</p>
+                </div>
+              </div>
             </li>
           ))}
         </ol>
@@ -282,22 +293,23 @@ function Portfolio() {
 
 function Faqs() {
   return (
-    <section id="faqs" className="border-t border-line bg-ink-deep py-20 sm:py-28">
-      <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
-        <div>
-          <h2 className="section-title">Questions, answered plainly.</h2>
-          <p className="mt-6 text-lg text-soft">
-            Something else on your mind? Write to <a className="link" href={`mailto:${company.email}`}>{company.email}</a>.
+    <section id="faqs" className="on-light bg-white py-20 text-ink sm:py-28">
+      <div className="wrap">
+        <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+          <h2 data-reveal="up" className="section-title">Questions, answered plainly.</h2>
+          <p data-reveal="up" className="text-xl">
+            Something else on your mind? Write to{" "}
+            <a className="font-bold underline underline-offset-4 hover:no-underline" href={`mailto:${company.email}`}>{company.email}</a>.
           </p>
         </div>
-        <div className="border-t border-line">
+        <div className="mt-12 space-y-3">
           {faqs.map((f) => (
-            <details key={f.q} name="faq" className="faq border-b border-line">
-              <summary className="flex min-h-16 list-none items-center justify-between gap-6 py-4 hover:text-brand">
-                <h3 className="text-lg font-semibold">{f.q}</h3>
-                <span aria-hidden className="faq-mark text-3xl font-light leading-none text-brand transition-transform">+</span>
+            <details key={f.q} name="faq" className="faq rounded-3xl bg-ink/[0.06] open:bg-brand hover:bg-brand">
+              <summary className="flex min-h-20 list-none items-center justify-between gap-6 rounded-3xl px-6 py-5 sm:px-8">
+                <h3 className="text-xl font-bold leading-tight tracking-[-0.03em] sm:text-2xl">{f.q}</h3>
+                <span aria-hidden className="faq-mark grid size-10 shrink-0 place-items-center rounded-full bg-ink text-2xl leading-none text-brand transition-transform duration-300">+</span>
               </summary>
-              <p className="max-w-2xl pb-7 leading-relaxed text-soft">{f.a}</p>
+              <p className="max-w-3xl px-6 pb-8 text-lg leading-relaxed sm:px-8">{f.a}</p>
             </details>
           ))}
         </div>
@@ -308,13 +320,14 @@ function Faqs() {
 
 function FinalCta() {
   return (
-    <section className="on-brand bg-brand text-ink">
-      <div className="wrap flex flex-col gap-8 py-16 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h2 className="max-w-3xl text-[clamp(2.25rem,5.5vw,4.25rem)] font-bold leading-none tracking-[-0.045em]">Could your business be one of the five?</h2>
-          <p className="mt-6 max-w-xl text-lg">Five questions tell you if you are eligible. If you are, carry straight on with the application.</p>
+    <section className="on-light relative overflow-hidden bg-brand text-ink">
+      <div className="wrap relative grid lg:grid-cols-[1.9fr_1fr]">
+        <div className="relative z-10 py-20 sm:py-32">
+          <h2 data-reveal="up" className="text-[clamp(3.2rem,9vw,8rem)] font-extrabold leading-[0.88] tracking-[-0.065em]">Could your business be one of the five?</h2>
+          <p className="mt-8 max-w-xl text-xl font-medium">Five questions tell you if you are eligible. If you are, carry straight on with the application.</p>
+          <Link href="/apply" data-track="final" className="btn btn-ink mt-9">Check Eligibility &amp; Apply</Link>
         </div>
-        <Link href="/apply" data-track="final" className="btn shrink-0 bg-ink text-white hover:bg-black">Check Eligibility &amp; Apply</Link>
+        <div data-reveal="rise" className="hidden self-end lg:block"><Mark className="-mb-16 ml-auto h-[36rem]" /></div>
       </div>
     </section>
   );

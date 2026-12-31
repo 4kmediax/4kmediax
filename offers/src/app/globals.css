@@ -11,6 +11,7 @@
   --color-line: rgb(255 255 255 / 0.12);
   --color-soft: #b9c0c8;
   --color-danger: #ff9b9b;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -31,7 +32,8 @@
     outline: 3px solid var(--color-brand);
     outline-offset: 3px;
   }
-  .on-brand :focus-visible { outline-color: var(--color-ink); }
+  .on-light :focus-visible { outline-color: var(--color-ink); }
+  .on-light ::selection { background: var(--color-ink); color: var(--color-brand); }
   button:not(:disabled), summary, label:has(input) { cursor: pointer; }
 }
 
@@ -42,28 +44,35 @@
   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 @utility section-title {
-  font-size: clamp(2rem, 4.4vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.6rem, 7vw, 5.75rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
 }
 @utility btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 3.25rem;
-  padding: 0.75rem 1.75rem;
-  border-radius: 0.75rem;
-  font-weight: 600;
+  min-height: 3.5rem;
+  padding: 0.8rem 1.9rem;
+  border-radius: 999px;
+  font-weight: 700;
   text-align: center;
-  transition: background-color 180ms, border-color 180ms, color 180ms;
+  transition: background-color 180ms, border-color 180ms, color 180ms, transform 220ms var(--ease-spring);
+  &:hover:not(:disabled) { transform: translateY(-3px) rotate(-1deg); }
+  &:active:not(:disabled) { transform: scale(0.95); }
   &:disabled { opacity: 0.6; cursor: progress; }
 }
 @utility btn-brand {
   background: var(--color-brand);
   color: var(--color-ink);
   &:hover { background: #fff; }
+}
+@utility btn-ink {
+  background: var(--color-ink);
+  color: #fff;
+  &:hover { background: #000; color: var(--color-brand); }
 }
 @utility btn-ghost {
   border: 1px solid rgb(255 255 255 / 0.25);
@@ -101,25 +110,76 @@
   100% { --cut: 26%; }
 }
 
-/* ── How it works: the line fills as the list is read ── */
-.track-fill { transform-origin: top; }
-@supports (animation-timeline: view()) {
+/* ── Hero entrance ── */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slab { animation: slab 420ms 120ms cubic-bezier(0.7, 0, 0.2, 1) backwards; }
+  .hero-frame { animation: frame-in 800ms 150ms var(--ease-spring) backwards; }
+  .hero-seal { animation: pop 600ms 900ms var(--ease-spring) backwards; }
+}
+@keyframes slab { from { clip-path: inset(0 100% 0 0); } }
+@keyframes frame-in { from { transform: translateY(9rem) rotate(7deg); } }
+@keyframes pop { from { transform: scale(0) rotate(-120deg); } }
+
+/* The seal turns as the page scrolls, so nothing moves on its own forever. */
+@supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .track { view-timeline: --track block; }
-    .track-fill {
-      animation: fill linear both;
-      animation-timeline: --track;
-      animation-range: entry 60% exit 30%;
-    }
+    .seal-turn { animation: turn linear both; animation-timeline: scroll(); }
   }
 }
-@keyframes fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes turn { to { transform: rotate(900deg); } }
+
+/* ── Scroll reveals ──
+   Reveal.tsx adds data-wait only to elements still below the screen, so the page
+   is complete without JavaScript and nothing visible ever flashes. */
+[data-reveal] { transition: transform 700ms var(--ease-spring) calc(var(--i, 0) * 80ms), opacity 350ms calc(var(--i, 0) * 80ms); }
+[data-reveal][data-wait] { opacity: 0; transform: translateY(4rem); }
+[data-reveal="pop"][data-wait] { transform: scale(0.8) rotate(-4deg); }
+[data-reveal="left"][data-wait] { transform: translateX(-3.5rem); }
+[data-reveal="rise"][data-wait] { opacity: 1; transform: translateY(75%) rotate(14deg); }
+[data-reveal="rise"] { transition-duration: 1100ms; }
+
+.draw { stroke-dasharray: 60; transition: stroke-dashoffset 600ms 350ms ease-out; }
+[data-wait] .draw { stroke-dashoffset: 60; }
+
+/* Small demonstrations inside the bento tiles; they play on arrival and on hover. */
+.device { width: 11rem; height: 7rem; }
+.fresh { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: no-preference) {
+  .tile:not([data-wait]) .device { animation: resize 2.8s 500ms ease-in-out both; }
+  .tile:not([data-wait]) .fresh { animation: repaint 1.6s 500ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+  .tile:hover .device { animation-name: resize-again; animation-delay: 0s; }
+  .tile:hover .fresh { animation-name: repaint-again; animation-delay: 0s; }
+}
+@keyframes resize { 0% { width: 11rem; height: 7rem; } 35%, 45% { width: 5.5rem; height: 7rem; } 75%, 85% { width: 3.6rem; height: 7rem; } 100% { width: 11rem; height: 7rem; } }
+@keyframes resize-again { 0% { width: 11rem; height: 7rem; } 35%, 45% { width: 5.5rem; height: 7rem; } 75%, 85% { width: 3.6rem; height: 7rem; } 100% { width: 11rem; height: 7rem; } }
+@keyframes repaint { from { clip-path: inset(0 100% 0 0); } }
+@keyframes repaint-again { from { clip-path: inset(0 100% 0 0); } }
+
+/* ── Application form ── */
+.choice { transition: background-color 150ms, color 150ms, border-color 150ms, transform 260ms var(--ease-spring); }
+.choice:hover { transform: translateY(-2px); }
+.choice:active { transform: scale(0.95); }
+.choice:has(:checked) { transform: rotate(-1.2deg) scale(1.03); }
+
+.shard { animation: shard 1.5s calc(var(--i) * 45ms) cubic-bezier(0.15, 0.7, 0.3, 1) both; }
+@keyframes shard {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .shard { display: none; } }
 
 .faq summary::-webkit-details-marker { display: none; }
 .faq[open] .faq-mark { transform: rotate(45deg); }
 
-@keyframes step-in { from { opacity: 0; transform: translateX(14px); } }
-.step-in { animation: step-in 260ms ease-out; }
+.faq { transition: background-color 200ms, color 200ms; }
+.faq[open] > p { animation: answer 350ms ease-out; }
+@keyframes answer { from { opacity: 0; transform: translateY(-0.75rem); } }
+
+@keyframes step-in { from { opacity: 0; transform: translateX(var(--from, 3rem)); } }
+.step-in { animation: step-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.step-number { animation: number 520ms var(--ease-spring); }
+@keyframes number { from { transform: translateY(60%) rotate(8deg); opacity: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -129,5 +189,6 @@
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
