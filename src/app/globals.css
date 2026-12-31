@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../../offers";
 
 :root {
   --color-brand: #f7e839;

@@ -1,0 +1,17 @@
+export const validApplication = {
+  operational: "yes", authorized: "yes", hasProof: "yes", hasDomain: "yes", canProvideContent: "yes",
+  fullName: "Test Applicant", designation: "Founder", mobile: "+91 98765 43210", email: "Applicant@Example.IN",
+  whatsappDifferent: false, whatsapp: "", contactTime: "any_time",
+  registeredName: "Example Traders", brandName: "", businessType: "llp", establishedYear: "2019", industry: "retail",
+  employees: "2_10", description: "We sell handmade furniture to homes and small offices.", city: "Hyderabad", state: "Telangana", turnover: "",
+  gstRegistered: "yes", gstin: "27aapfu0939f1zv", udyamStatus: "registered", alternativeProof: "", operationalStatus: "fully_operational",
+  hasWebsite: "yes", websiteUrl: "example.in", projectType: "redesign", domainStatus: "own", domainName: "https://www.Example.in/about",
+  googleBusinessUrl: "", instagramUrl: "instagram.com/example", facebookUrl: "", linkedinUrl: "",
+  websiteType: "business_website", pages: ["home", "contact"], features: [], brandAssets: "ready", contentStatus: "partly_ready",
+  imagesStatus: "ready", launchTimeline: "flexible",
+  whyWebsite: "Customers ask for a website before they place an order.", challenges: "We depend entirely on walk-in customers.",
+  expectedResults: "More enquiries from nearby cities.", whySelect: "We have content ready and a clear plan to use the site.", consultation: "yes",
+  notInterested: false, futureServices: [], marketingBudget: "",
+  confirmAccurate: true, confirmAuthorized: true, confirmNoGuarantee: true, confirmDomain: true, confirmScope: true, confirmTerms: true,
+  consentMarketing: false, consentPortfolio: true,
+};

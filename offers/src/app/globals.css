@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* Tokens match the live 4kmedia.in stylesheet. */
+@theme {
+  --color-brand: #f7e839;
+  --color-brand-deep: #e6db2a;
+  --color-ink: #11181f;
+  --color-ink-deep: #0f141a;
+  --color-ink-floor: #0a0c10;
+  --color-surface: #1a1f26;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-soft: #b9c0c8;
+  --color-danger: #ff9b9b;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    scrollbar-color: var(--color-brand) var(--color-ink-deep);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ink);
+    color: #fff;
+    color-scheme: dark;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  .on-brand :focus-visible { outline-color: var(--color-ink); }
+  button:not(:disabled), summary, label:has(input) { cursor: pointer; }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+@utility section-title {
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 180ms, border-color 180ms, color 180ms;
+  &:disabled { opacity: 0.6; cursor: progress; }
+}
+@utility btn-brand {
+  background: var(--color-brand);
+  color: var(--color-ink);
+  &:hover { background: #fff; }
+}
+@utility btn-ghost {
+  border: 1px solid rgb(255 255 255 / 0.25);
+  color: #fff;
+  &:hover { border-color: var(--color-brand); color: var(--color-brand); }
+}
+@utility link {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  &:hover { color: #fff; }
+}
+
+/* ── Hero: a wireframe becoming a finished website ──
+   The cut follows the slant of the 4KMEDIA mark. It plays once, then rests
+   half-way as a comparison the visitor can drag. */
+@property --cut {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 26%;
+}
+.build { --cut: 26%; }
+.build[data-auto="true"] { animation: build 3.6s 300ms cubic-bezier(0.65, 0, 0.2, 1) backwards; }
+.build-wire { clip-path: polygon(0 0, calc(var(--cut) + 11%) 0, calc(var(--cut) - 11%) 100%, 0 100%); }
+.build-edge {
+  clip-path: polygon(
+    calc(var(--cut) + 10.6%) 0, calc(var(--cut) + 11.4%) 0,
+    calc(var(--cut) - 10.6%) 100%, calc(var(--cut) - 11.4%) 100%
+  );
+}
+@keyframes build {
+  0% { --cut: 112%; }
+  62% { --cut: -12%; }
+  72% { --cut: -12%; }
+  100% { --cut: 26%; }
+}
+
+/* ── How it works: the line fills as the list is read ── */
+.track-fill { transform-origin: top; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .track { view-timeline: --track block; }
+    .track-fill {
+      animation: fill linear both;
+      animation-timeline: --track;
+      animation-range: entry 60% exit 30%;
+    }
+  }
+}
+@keyframes fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.faq summary::-webkit-details-marker { display: none; }
+.faq[open] .faq-mark { transform: rotate(45deg); }
+
+@keyframes step-in { from { opacity: 0; transform: translateX(14px); } }
+.step-in { animation: step-in 260ms ease-out; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
