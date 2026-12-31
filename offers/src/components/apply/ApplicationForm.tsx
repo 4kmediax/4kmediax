@@ -195,7 +195,8 @@ export function ApplicationForm() {
       </div>
 
       <form noValidate className="relative overflow-x-clip rounded-3xl border border-line bg-ink p-5 sm:p-10" onSubmit={(e) => void handleSubmit(step === REVIEW ? submit : next)(e)}>
-        <div key={step} className="step-in" style={{ "--from": forward ? "1.75rem" : "-1.75rem" } as CSSProperties}>
+        {/* No entrance on the first screen: it would delay the largest paint. */}
+        <div key={step} className={reached > 0 ? "step-in" : undefined} style={{ "--from": forward ? "1.75rem" : "-1.75rem" } as CSSProperties}>
           <h2 ref={heading} tabIndex={-1} className="text-3xl font-bold tracking-tight outline-none">{title}</h2>
           <p className="mb-9 mt-2 text-lg text-soft">
             {current?.intro ?? "Check your answers. You can change any section before you submit."}
