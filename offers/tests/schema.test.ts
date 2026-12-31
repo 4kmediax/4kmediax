@@ -20,7 +20,7 @@ describe("parseApplication", () => {
   });
 
   it("drops unknown keys and answers to hidden questions", () => {
-    const r = parse({ status: "selected", gstRegistered: "no", alternativeProof: "trade_licence", hasWebsite: "no" });
+    const r = parse({ status: "selected", gstRegistered: "no", hasWebsite: "no" });
     if (!r.ok) throw new Error(JSON.stringify(r.errors));
     expect(r.answers).not.toHaveProperty("status");
     expect(r.answers).not.toHaveProperty("gstin");
@@ -32,8 +32,16 @@ describe("parseApplication", () => {
     expect(parse({ operational: "no" })).toMatchObject({ ok: false, reason: "ineligible" });
   });
 
-  it("requires proof when the business is not GST registered", () => {
-    expect(errorsOf({ gstRegistered: "no" })).toHaveProperty("alternativeProof");
+  it("accepts only registered businesses", () => {
+    const none = { gstRegistered: "no", udyamStatus: "not_registered" };
+    expect(errorsOf(none)).toHaveProperty("alternativeProof");
+    expect(errorsOf({ ...none, alternativeProof: "trade_licence" })).toHaveProperty("alternativeProof");
+    expect(parse({ ...none, alternativeProof: "none" })).toMatchObject({ ok: false, reason: "ineligible" });
+    expect(parse({ hasProof: "no" })).toMatchObject({ ok: false, reason: "ineligible" });
+    expect(parse({ ...none, alternativeProof: "registered_partnership_firm" }).ok).toBe(true);
+    // A leftover "None of these" does not count once another registration is given.
+    expect(parse({ alternativeProof: "none" }).ok).toBe(true);
+    expect(parse({ ...none, udyamStatus: "registered", alternativeProof: "none" }).ok).toBe(true);
   });
 
   it("requires every mandatory declaration but no optional consent", () => {

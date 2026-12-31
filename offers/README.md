@@ -74,7 +74,7 @@ Rate limits rely on the `x-real-ip` header, which Vercel sets. On another host, 
 
 ## Who is refused
 
-- Anyone who answers "No" to an eligibility question, including having no business registration or proof. The server checks this again on submission.
+- Anyone who answers "No" to an eligibility question, including whether the business is formally registered, or who names no registration in the verification step. Trade licences, bank proof and similar documents do not count. The server checks this again on submission.
 - A business that has applied before. The database refuses a second application that shares an email, mobile number, GSTIN or domain. Delete the first application in the admin area to let a business apply again.
 
 ## Optional services

@@ -168,8 +168,8 @@ function Eligibility() {
           <p className="kicker">Eligibility</p>
           <h2 data-reveal="words" className="section-title mt-4"><Words text="Is this" accent="for you?" /></h2>
           <p className="mt-7 text-lg leading-relaxed text-soft">
-            We welcome {accepted.slice(0, -1).join(", ")} and {accepted.at(-1)}. Individuals without an operational
-            business are not eligible.
+            We welcome registered {accepted.slice(0, -1).join(", ")} and {accepted.at(-1)}. Unregistered businesses and individuals
+            without an operational business are not eligible.
             {terms.minimumOperatingMonths && ` Your business should have been operating for at least ${terms.minimumOperatingMonths} months.`}
           </p>
           <ul className="mt-5">

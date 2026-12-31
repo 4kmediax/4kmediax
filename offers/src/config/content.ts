@@ -2,7 +2,7 @@ import { campaign, terms } from "./campaign.ts";
 
 export const eligibility = [
   { title: "You run an active business.", text: "It has to be trading today, not planned." },
-  { title: "You have registration or other valid business proof.", text: "GST registration works. So does other legitimate business proof." },
+  { title: "Your business is formally registered.", text: "For example GST, Udyam, Shop and Establishment, partnership, LLP or company registration." },
   { title: "You’re the owner or an authorised decision-maker.", text: "Applications have to come from someone who can act for the business." },
   { title: "You own a domain or are willing to buy one.", text: "The domain stays yours, and so does its renewal." },
   { title: "You can supply business information, copy and images.", text: "Your business details, photos and brand assets." },
@@ -14,7 +14,7 @@ export const structures = ["Sole proprietorships", "Partnerships", "LLPs", "OPCs
 export const steps = [
   { title: "Check eligibility", text: "Confirm that your business meets the criteria." },
   { title: "Submit application", text: "Tell us what you do and what your customers need." },
-  { title: "Business verification", text: "Our team checks your business details and proof." },
+  { title: "Business verification", text: "Our team checks your business and registration details." },
   { title: "Consultation", text: "Shortlisted applicants join a 15-minute call." },
   { title: "Final selection", text: "We choose five businesses based on fit and readiness." },
   { title: "Website development", text: "We build your site using the content you provide." },
@@ -38,7 +38,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Who is eligible?",
-    a: "Owners or authorised decision-makers of a genuine, operating business with valid registration or acceptable business proof. Sole proprietorships, partnerships, LLPs, OPCs and companies can all apply. Individuals without an operational business are not eligible.",
+    a: "Owners or authorised decision-makers of a genuine, operating business that is formally registered. Registered sole proprietorships, partnerships, LLPs, OPCs and companies can all apply. Unregistered businesses and individuals without an operational business are not eligible.",
   },
   {
     q: "Can an existing website be redesigned?",
@@ -46,7 +46,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Do I need GST registration?",
-    a: "No. GST registration is accepted, and so is other legitimate business proof, such as Udyam registration or a Shop and Establishment licence. Tell us which you have when you apply.",
+    a: "No, but your business must be registered. We also accept Udyam, Shop and Establishment, partnership, LLP and company registration. Tell us which you have when you apply.",
   },
   {
     q: "Who pays for the domain?",

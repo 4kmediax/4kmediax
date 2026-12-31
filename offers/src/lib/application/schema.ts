@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TERMS_CONSENT, declarations, isVisible, optionalConsents, steps, type Field, type Values } from "./fields.ts";
+import { NOT_REGISTERED, TERMS_CONSENT, allFields, declarations, isVisible, optionalConsents, steps, type Field, type Values } from "./fields.ts";
 
 const GSTIN = /^[0-3]\d[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
 
@@ -145,7 +145,14 @@ const declarationSchema = z.record(z.string(), z.unknown()).transform((input: Va
 export const stepSchemas = [...steps.map((s) => stepSchema(s.fields)), declarationSchema];
 
 export const eligibilityQuestions = steps[0].fields;
-export const failedEligibility = (v: Values) => eligibilityQuestions.filter((f) => v[f.name] === "no").map((f) => f.name);
+const registration = allFields.find((f) => f.name === "alternativeProof")!;
+
+/** Names of the eligibility rules these answers break. Saying "registered" and then naming no registration breaks `hasProof`. */
+export const failedEligibility = (v: Values) =>
+  eligibilityQuestions
+    .filter((f) => v[f.name] === "no" ||
+      (f.name === "hasProof" && isVisible(registration, v) && v[registration.name] === NOT_REGISTERED))
+    .map((f) => f.name);
 
 export type ParsedApplication =
   | { ok: true; answers: Values; consents: Record<string, boolean> }

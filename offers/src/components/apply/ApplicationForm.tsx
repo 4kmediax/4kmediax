@@ -126,6 +126,7 @@ export function ApplicationForm() {
       if (failed.length) return setScreen("ineligible");
       if (!open) return setScreen("closed");
     }
+    if (steps[step].id === "verification" && failedEligibility(getValues()).length) return setScreen("ineligible");
     if (steps[step].fields.some((f) => f.name === "email")) {
       setBusy(true);
       const applied = await hasApplied(getValues(), steps[step].fields.map((f) => f.name));
@@ -351,7 +352,7 @@ function Declarations({ register, errors }: Pick<Parameters<typeof FieldControl>
 const REASONS: Record<string, string> = {
   operational: "The business needs to be operating today.",
   authorized: "The application has to come from the owner or an authorised decision-maker.",
-  hasProof: "Only registered businesses, or those with other valid business proof, can apply.",
+  hasProof: "Only registered businesses can apply.",
   hasDomain: "Selected businesses need their own domain name.",
   canProvideContent: "We need your business information, content and images to build the website.",
 };

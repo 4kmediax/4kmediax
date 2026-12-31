@@ -47,7 +47,7 @@ export default function Guidelines() {
         </>) },
         { title: "Who can apply", body: (<>
           <ul>{eligibility.map((e) => <li key={e.title}>{e.title} {e.text}</li>)}</ul>
-          <p>Accepted structures: {structures.join(", ")}. Individuals without an operational business are not eligible.</p>
+          <p>Accepted structures: {structures.join(", ")}. Unregistered businesses and individuals without an operational business are not eligible.</p>
           <p>Each business can apply once.</p>
         </>) },
         { title: "How businesses are selected", body: (<>

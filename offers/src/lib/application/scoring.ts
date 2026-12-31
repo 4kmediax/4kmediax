@@ -31,7 +31,7 @@ export function suggestScore(a: Values, now = new Date()): Suggestion {
   return {
     business_verification: {
       ratio: claims.length ? 0.5 : 0.25,
-      why: `${claims.length ? `Claims ${claims.join(" and ")}` : "Offers alternative proof"}. Unverified, so capped at half until you check it.`,
+      why: `${claims.length ? `Claims ${claims.join(" and ")}` : "Names another registration"}. Unverified, so capped at half until you check it.`,
     },
     operational_status: {
       ratio: { fully_operational: 1, seasonal: 0.7, recently_started_trading: 0.6, partly_paused: 0.3 }[status] ?? 0,

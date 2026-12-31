@@ -36,6 +36,9 @@ export const STATES = [
   "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry",
 ];
 
+/** Choosing this ends the application: only registered businesses may apply. */
+export const NOT_REGISTERED = "none";
+
 export const steps: Step[] = [
   {
     id: "eligibility",
@@ -44,7 +47,7 @@ export const steps: Step[] = [
     fields: [
       { name: "operational", label: "Is your business currently operational?", type: "radio", options: yesNo },
       { name: "authorized", label: "Are you a business owner or authorised decision-maker?", type: "radio", options: yesNo },
-      { name: "hasProof", label: "Do you have valid business registration or applicable business proof?", type: "radio", options: yesNo },
+      { name: "hasProof", label: "Is your business formally registered?", type: "radio", options: yesNo, hint: "For example GST, Udyam, partnership, LLP or company registration" },
       { name: "hasDomain", label: "Do you own a domain, or are you willing to purchase one?", type: "radio", options: yesNo },
       { name: "canProvideContent", label: "Can you provide business information, content and images?", type: "radio", options: yesNo },
     ],
@@ -66,7 +69,7 @@ export const steps: Step[] = [
   {
     id: "business",
     title: "Your business",
-    intro: "The basics, as they appear on your registration or proof.",
+    intro: "The basics, as they appear on your registration.",
     fields: [
       { name: "registeredName", label: "Registered business name", type: "text", autoComplete: "organization", maxLength: 160, half: true },
       { name: "brandName", label: "Brand name", type: "text", optional: true, maxLength: 120, half: true, hint: "If customers know you by a different name" },
@@ -88,7 +91,14 @@ export const steps: Step[] = [
       { name: "gstRegistered", label: "Is the business GST registered?", type: "radio", options: yesNo },
       { name: "gstin", label: "GSTIN", type: "text", maxLength: 15, hint: "15 characters. We check the format only, not government records.", when: (v) => v.gstRegistered === "yes" },
       { name: "udyamStatus", label: "Udyam (MSME) registration", type: "radio", options: opts("Registered", "Applied for", "Not registered") },
-      { name: "alternativeProof", label: "Which business proof can you provide?", type: "select", options: opts("Udyam certificate", "Shop and Establishment licence", "Trade licence", "Partnership deed", "Certificate of incorporation", "FSSAI licence", "Professional tax registration", "Business bank account proof", "Other legitimate proof"), when: (v) => v.gstRegistered === "no" },
+      {
+        name: "alternativeProof", label: "Which registration does the business hold?", type: "select",
+        options: [
+          ...opts("Certificate of incorporation (company or LLP)", "Registered partnership firm", "Shop and Establishment registration"),
+          { value: NOT_REGISTERED, label: "None of these" },
+        ],
+        when: (v) => v.gstRegistered === "no" && v.udyamStatus !== "registered",
+      },
       { name: "operationalStatus", label: "Current operational status", type: "radio", options: opts("Fully operational", "Seasonal", "Recently started trading", "Partly paused") },
     ],
   },

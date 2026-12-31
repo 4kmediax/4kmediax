@@ -20,7 +20,7 @@ export const CHECKS = [
   { value: "gst", label: "GST registration" },
   { value: "udyam", label: "Udyam registration" },
   { value: "registration", label: "Business registration" },
-  { value: "alternative_proof", label: "Alternative business proof" },
+  { value: "alternative_proof", label: "Other registration" },
   { value: "domain", label: "Domain ownership" },
   { value: "identity_authority", label: "Applicant's authority" },
   { value: "other", label: "Other" },

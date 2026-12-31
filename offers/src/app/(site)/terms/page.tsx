@@ -25,7 +25,7 @@ export default function Terms() {
           <p>{company.name} will select up to five eligible businesses to receive development of a static website, either new or a redesign, at no development cost. The offer includes one year of complimentary hosting, minor content updates and technical bug fixes.</p>
           <p>The offer does not include {excluded.map((e) => e.replace(/^(E-|D|L|A|M)/, (c) => c.toLowerCase())).join(", ")}, unless 4KMEDIA separately approves it.</p>
         </>) },
-        { title: "Eligibility", body: <p>Applicants must represent a genuine, operating business, hold valid registration or acceptable business proof, and be its owner or an authorised decision-maker. Full criteria are in the <Link href="/guidelines">Program Guidelines</Link>.</p> },
+        { title: "Eligibility", body: <p>Applicants must represent a genuine, operating and formally registered business, and be its owner or an authorised decision-maker. Full criteria are in the <Link href="/guidelines">Program Guidelines</Link>.</p> },
         { title: "Applications and selection", body: (<>
           <p>Each business can apply once. A second application with the same email, mobile number, GSTIN or domain is not accepted.</p>
           <p>Submitting an application does not guarantee selection. Every application is reviewed by a person. 4KMEDIA may ask shortlisted businesses for supporting proof and a short consultation.</p>
